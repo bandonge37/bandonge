@@ -429,6 +429,12 @@
   .about h2{font-size:23px;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
   .about p{color:var(--muted);margin:0 0 12px}
   .about p b{color:var(--ink)}
+  .about .identity-note{
+    color:#d8e2e8;background:rgba(23,51,47,.55);border:1px solid rgba(91,184,166,.5);
+    border-radius:10px;padding:18px 20px;margin:0 0 18px;font-size:17.5px;line-height:1.75;
+  }
+  .about .identity-note b{color:#fff}
+  .about .identity-note .fire{color:var(--amber);font-weight:800}
   .about .sig{font-family:var(--mono);font-size:14px;color:var(--teal);font-weight:700}
   .principles{list-style:none;margin:0;padding:0;counter-reset:pr}
   .principles li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
@@ -837,7 +843,7 @@
     <a class="brand" href="#top">반반한동이의 개발연구실<span class="role"> · MT5 전략 기록</span></a>
     <nav aria-label="페이지 이동">
       <a href="#strategies">전략 12개</a>
-      <a href="#about">개발자</a>
+      <a href="#about">소개</a>
       <a href="#demo">데모 안내</a>
       <a href="#contact">연락처</a>
     </nav>
@@ -858,7 +864,7 @@
       <div class="ring-center">12지신<small>ZODIAC SETTINGS</small></div>
     </div>
     <div class="hero-copy">
-      <p class="who">반반한동이의 개발연구실 — 개인 자동매매 전략 개발자</p>
+      <p class="who">반반한동이의 개발연구실 — 수동매매 10년 이상, AI로 개발 3년</p>
       <h1>모두 함께<br /><em>일찍 졸업합시다</em></h1>
       <p class="lead">
         <b>10년의 실전경험</b>과 <b>3년의 연구개발</b>.
@@ -963,10 +969,14 @@
 
   <section class="about" id="about">
     <div>
-      <h2>개발자 반반한동이</h2>
+      <h2>반반한동이 이야기</h2>
+      <p class="identity-note">
+        <b>저는 전문 개발자도 아니고 프로그램 판매자도 아닙니다.</b><br />
+        수동매매를 10년 이상 해왔고, 3년 전부터 AI로 개발을 계속 해오고 있습니다.
+        <span class="fire">파이어족을 꿈꾸며 같이 정보를 나누고자 하는 것이 목적입니다.</span>
+      </p>
       <p>
-        <b>10년의 실전경험</b>과 <b>3년의 연구개발</b>을 거쳐,
-        MT5 자동매매 전략을 직접 개발하고, 백테스트와 실제 운용으로 검증하고 있습니다.
+        그렇게 만든 MT5 자동매매 전략을 백테스트와 실제 운용으로 검증하고 있습니다.
         전략 12개를 12지신 기본세팅으로 나눠 운용·개발 중이며,
         이 페이지는 그 과정과 결과를 모아 둔 개인 기록입니다.
       </p>
