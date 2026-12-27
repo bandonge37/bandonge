@@ -502,6 +502,20 @@
   .demo-guide{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(10,16,22,.45)}
   .demo-guide p{margin:0;color:#d8e2e8;font-size:16px;line-height:1.85}
   .demo-guide p b{color:#f0d98c}
+  .demo-why{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;
+    border:1px solid rgba(91,184,166,.4);border-radius:8px;background:rgba(23,51,47,.38);overflow:hidden;
+  }
+  .demo-why>div{padding:18px 20px 16px;min-width:0}
+  .demo-why>div + div{border-left:1px solid rgba(91,184,166,.28)}
+  .demo-box .demo-why h3{
+    margin:0 0 8px;padding:0;border-top:none;font-size:17.5px;font-weight:800;
+    line-height:1.45;letter-spacing:-.01em;color:#d9f2e9;
+  }
+  .demo-box .demo-why p{margin:0;font-size:15.5px;line-height:1.75;color:#c3ced6}
+  .demo-box .demo-why p b{color:#fff}
+  .demo-box .demo-why .demo-why-note{margin-top:10px;font-size:14.5px;color:#a9c8bf}
+  .demo-box .demo-why .demo-why-note b{color:#f0d98c}
 
   .contact{border-top:1px solid var(--line-dark);margin-top:40px;padding:36px 0 8px}
   .contact h2{font-size:23px;font-weight:800;margin:0 0 8px}
@@ -795,6 +809,9 @@
     .hero-facts b{font-size:20px}
     .sheet-body{padding:24px 20px 32px}
     .detail-cta,.request-row{grid-template-columns:1fr}
+    .demo-why{grid-template-columns:1fr}
+    .demo-why>div + div{border-left:none;border-top:1px solid rgba(91,184,166,.28)}
+    .demo-box{padding:22px 20px}
     .cta-btn{min-height:64px}
     .cert{padding:30px 22px 24px}
     .cert-corner{width:72px;height:72px}
@@ -989,6 +1006,17 @@
         <li>초대코드 F7UNAp7i</li>
       </ul>
       <p>데모 파일은 홈페이지에서 바로 내려받는 방식이 아닙니다. 아래 <b>레퍼럴 링크로 계좌를 만들고 초대코드 F7UNAp7i를 넣어 데모 계좌를 만드신 뒤 연락</b> 주세요. <b>레퍼럴이 확인되면 데모 파일을 보내드립니다.</b></p>
+      <div class="demo-why">
+        <div>
+          <h3>왜 모네타 데모계좌가 필요한가요?</h3>
+          <p>그냥 레퍼럴을 권하는 게 아닙니다. 이 전략은 <b>모네타 MT5의 골드 H1 환경에서 최적화</b>되어 있어, 같은 환경에서 백테스팅과 데모를 돌려야 결과가 맞습니다. 브로커마다 시세·스프레드·체결 조건이 달라 다른 곳에서는 같은 세팅이어도 결과가 달라질 수 있습니다.</p>
+        </div>
+        <div>
+          <h3>모네타는 어떤 곳인가요?</h3>
+          <p>모네타(Moneta Markets)는 <b>브로커 규제 정보를 알려주는 사이트들에서도 확인되는 곳</b>입니다. 그룹 법인이 영국 FCA(FRN 613381), 남아공 FSCA(FSP 47490), 세이셸 FSA(SD144) 등의 규제를 보유하고 있습니다.</p>
+          <p class="demo-why-note">다만 가입 국가와 계좌 법인에 따라 적용되는 규제가 다르니, 본인 계좌가 어느 법인인지 확인해 주세요. <b>입금하지 말고 데모만 사용하세요.</b></p>
+        </div>
+      </div>
       <p class="demo-referral-note"><span class="ref-state">레퍼럴 링크</span>아래 버튼으로 계좌를 만들어 진행해 주세요. 초대코드 <b>F7UNAp7i</b>를 꼭 넣어주셔야 합니다.<br />투명하게 알려드립니다 — 레퍼럴 링크로 만든 계좌로 거래하시면 <b>수수료 일부가 개발자에게 지급될 수 있습니다.</b></p>
       <a class="referral-btn" id="referralBtnMain" href="https://www.monetamarkets.com/open-live-account/?affid=MzY2NDEzMjM=" target="_blank" rel="noopener">
         <span class="cta-main">레퍼럴 링크로 계좌 만들기</span>
@@ -1891,6 +1919,32 @@
     guide.appendChild(p);
     return guide;
   }
+  function buildDemoWhy() {
+    var wrap = el('div', 'demo-why');
+    var left = el('div');
+    left.appendChild(el('h3', null, '왜 모네타 데모계좌가 필요한가요?'));
+    left.appendChild(richP([
+      ['t', '그냥 레퍼럴을 권하는 게 아닙니다. 이 전략은 '],
+      ['b', '모네타 MT5의 골드 H1 환경에서 최적화'],
+      ['t', '되어 있어, 같은 환경에서 백테스팅과 데모를 돌려야 결과가 맞습니다. 브로커마다 시세·스프레드·체결 조건이 달라 다른 곳에서는 같은 세팅이어도 결과가 달라질 수 있습니다.']
+    ]));
+    wrap.appendChild(left);
+    var right = el('div');
+    right.appendChild(el('h3', null, '모네타는 어떤 곳인가요?'));
+    right.appendChild(richP([
+      ['t', '모네타(Moneta Markets)는 '],
+      ['b', '브로커 규제 정보를 알려주는 사이트들에서도 확인되는 곳'],
+      ['t', '입니다. 그룹 법인이 영국 FCA(FRN 613381), 남아공 FSCA(FSP 47490), 세이셸 FSA(SD144) 등의 규제를 보유하고 있습니다.']
+    ]));
+    var note = richP([
+      ['t', '다만 가입 국가와 계좌 법인에 따라 적용되는 규제가 다르니, 본인 계좌가 어느 법인인지 확인해 주세요. '],
+      ['b', '입금하지 말고 데모만 사용하세요.']
+    ]);
+    note.className = 'demo-why-note';
+    right.appendChild(note);
+    wrap.appendChild(right);
+    return wrap;
+  }
 
   function buildDemo(s) {
     var frag = document.createDocumentFragment();
@@ -1918,6 +1972,7 @@
     });
     box.appendChild(badges);
     box.appendChild(richP([['t','데모 파일은 홈페이지에서 바로 내려받는 방식이 아닙니다. '],['b','레퍼럴 링크로 계좌를 만들고 초대코드를 넣어 데모 계좌를 만드신 뒤 연락'],['t',' 주시면, '],['b','레퍼럴 확인 후 데모 파일을 보내드립니다.']]));
+    box.appendChild(buildDemoWhy());
     box.appendChild(buildReferralNote());
     box.appendChild(buildReferralButton());
     box.appendChild(buildInviteRow());
