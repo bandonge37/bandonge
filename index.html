@@ -334,6 +334,97 @@
   .live-detail-head .live-updated{flex-basis:100%;margin:0;padding:0 0 0 16px;border-top:none}
   .live-detail-head .live-state{padding-left:16px}
 
+  /* ── 실시간 퍼포먼스 공통 연출: LIVE 배지·흐르는 빛·스파크라인·숫자 번쩍임 ──
+     표시되는 숫자는 performance/tiger.json 실제 값만 사용하고, 움직임은 연출로만 쓴다. */
+  .hero-live,.live-box,.live-detail-head,.live-panel{position:relative;overflow:hidden}
+  .hero-live::before,.live-box::before,.live-detail-head::before,.live-panel::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,transparent 0%,rgba(92,201,138,.15) 30%,#5cc98a 50%,rgba(211,171,94,.9) 62%,transparent 100%);
+    background-size:220% 100%;animation:live-border-flow 3.2s linear infinite;opacity:.55;
+  }
+  .hero-live.is-live::before,.live-box.is-live::before,.live-detail-head.is-live::before,.live-panel.is-live::before{opacity:1}
+  @keyframes live-border-flow{from{background-position:120% 0}to{background-position:-120% 0}}
+  .hero-live::after,.live-box::after,.live-detail-head::after,.live-panel::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:linear-gradient(105deg,transparent 42%,rgba(92,201,138,.14) 50%,transparent 58%);
+    transform:translateX(-130%);opacity:0;
+  }
+  .hero-live.just-synced::after,.live-box.just-synced::after,.live-detail-head.just-synced::after,.live-panel.just-synced::after{
+    animation:live-scan 1.15s ease-out;
+  }
+  @keyframes live-scan{0%{transform:translateX(-130%);opacity:0}18%{opacity:1}100%{transform:translateX(130%);opacity:0}}
+  .live-panel.is-live{animation:live-glow 3.4s ease-in-out infinite}
+  @keyframes live-glow{
+    0%,100%{box-shadow:0 0 0 1px rgba(91,184,166,.18),0 0 18px rgba(92,201,138,.07)}
+    50%{box-shadow:0 0 0 1px rgba(92,201,138,.42),0 0 34px rgba(92,201,138,.18)}
+  }
+  .live-badge{
+    display:inline-flex;align-items:center;gap:7px;flex:none;
+    font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.1em;line-height:1;
+    color:#ffd9a8;background:rgba(51,42,24,.85);border:1px solid rgba(211,171,94,.65);
+    border-radius:999px;padding:6px 12px 6px 10px;white-space:nowrap;
+  }
+  .live-badge i{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+  .is-live .live-badge{color:#ffe3e0;background:rgba(84,22,18,.72);border-color:rgba(255,106,94,.75)}
+  .is-live .live-badge i{background:#ff5a4e;animation:live-blink 1.15s ease-in-out infinite}
+  @keyframes live-blink{
+    0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,90,78,.55),0 0 10px rgba(255,90,78,.9)}
+    50%{opacity:.35;box-shadow:0 0 0 6px rgba(255,90,78,0),0 0 2px rgba(255,90,78,.4)}
+  }
+  .live-ago{
+    display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;color:#9fd8c2;
+    font-variant-numeric:tabular-nums;line-height:1.6;
+  }
+  .live-ago b{color:#d9f2e9;font-weight:800}
+  .spark{display:block;width:100%;height:58px;margin-top:10px}
+  .spark .spark-area{fill:rgba(92,201,138,.13);stroke:none}
+  .spark .spark-line{
+    fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:9 7;animation:spark-flow 1.1s linear infinite;
+    filter:drop-shadow(0 0 6px rgba(92,201,138,.65));
+  }
+  @keyframes spark-flow{to{stroke-dashoffset:-16}}
+  .spark .spark-dot{fill:#eafff2;stroke:var(--green);stroke-width:2.5;filter:drop-shadow(0 0 7px rgba(92,201,138,.95))}
+  .spark.neg .spark-area{fill:rgba(224,122,109,.13)}
+  .spark.neg .spark-line{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(224,122,109,.65))}
+  .spark.neg .spark-dot{stroke:var(--red);filter:drop-shadow(0 0 7px rgba(224,122,109,.95))}
+  .spark-wrap{position:relative}
+  .spark-tag{
+    position:absolute;right:2px;top:2px;font-family:var(--mono);font-size:10.5px;font-weight:800;
+    letter-spacing:.16em;color:rgba(159,216,194,.75);pointer-events:none;
+  }
+  [data-live-field]{border-radius:5px;padding:0 3px;margin:0 -3px}
+  [data-live-field].flash{animation:value-flash 1.25s ease-out}
+  @keyframes value-flash{
+    0%{background:rgba(211,171,94,.85);color:#211806;transform:scale(1.14)}
+    35%{background:rgba(92,201,138,.45)}
+    100%{background:transparent;transform:scale(1)}
+  }
+  .live-panel{
+    border:1px solid rgba(91,184,166,.55);border-radius:12px;padding:18px 18px 16px;
+    background:linear-gradient(180deg,rgba(23,51,47,.72),rgba(13,25,32,.9));
+  }
+  .live-panel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .live-panel-head .record-label{margin:0}
+  .live-panel-head .live-badge{margin-left:auto}
+  .live-return-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:14px}
+  .live-return-big{
+    font-size:clamp(44px,5vw,58px);font-weight:800;line-height:1;color:var(--green);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .live-return-big.neg{color:var(--red)}
+  .live-return-caption{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.45;padding-bottom:5px}
+  .live-return-caption b{display:block;color:#d9f2e9;font-size:14.5px}
+  .live-panel .record-live-grid{grid-template-columns:repeat(3,1fr)}
+  .live-panel .record-updated{margin-top:14px}
+  .hero-live .spark{height:38px;margin:2px 0 0}
+  .hero-live .spark-wrap{flex-basis:100%}
+  .hero-live .live-ago{flex-basis:100%;padding-left:2px}
+  .live-box .spark{height:44px}
+  .live-detail-head .spark-wrap{flex-basis:100%}
+  .live-detail-head .live-ago{flex-basis:100%;padding-left:16px}
+  .live-detail-head .live-badge{margin-left:auto}
+
   .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line-dark);margin-top:56px;padding:36px 0 8px}
   .about h2{font-size:23px;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
   .about p{color:var(--muted);margin:0 0 12px}
@@ -368,6 +459,49 @@
   .demo-steps b{color:var(--ink)}
   .demo-steps a{color:var(--teal);font-weight:700;text-decoration:none}
   .demo-steps a:hover{text-decoration:underline;text-underline-offset:3px}
+  .demo-referral-note{
+    margin-top:16px;padding:14px 16px;border:1px solid rgba(211,171,94,.55);border-radius:8px;
+    background:rgba(51,42,24,.55);font-size:15px;line-height:1.7;color:#e8dcc0;
+  }
+  .demo-referral-note b{color:#f0d98c}
+  .demo-referral-note .ref-state{
+    display:inline-block;font-family:var(--mono);font-size:13px;font-weight:800;color:#211806;
+    background:var(--amber);border-radius:999px;padding:3px 12px;margin-right:8px;vertical-align:1px;
+  }
+  .referral-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+    width:100%;min-height:68px;margin-top:16px;padding:14px 20px;border-radius:10px;text-decoration:none;
+    background:var(--amber);color:#211806;border:1px solid #e3c27a;cursor:pointer;
+    box-shadow:0 14px 30px rgba(211,171,94,.22);transition:transform .15s ease,background .15s ease;
+  }
+  .referral-btn:hover{background:#e0ba72;transform:translateY(-2px)}
+  .referral-btn .cta-main{font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .referral-btn .cta-sub{font-size:13.5px;font-weight:700;line-height:1.4;color:#5a4512}
+  .referral-btn.is-pending{
+    background:var(--card-2);color:var(--muted);border:1px dashed var(--line-dark);
+    box-shadow:none;cursor:not-allowed;
+  }
+  .referral-btn.is-pending:hover{background:var(--card-2);transform:none}
+  .referral-btn.is-pending .cta-sub{color:var(--faint)}
+  .invite-row{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;
+    border:1px solid var(--line-dark);border-radius:8px;background:rgba(10,16,22,.6);
+  }
+  .invite-row .invite-label{font-size:14.5px;font-weight:800;color:var(--muted)}
+  .invite-row .invite-code{
+    font-family:var(--mono);font-size:22px;font-weight:800;letter-spacing:.14em;color:#f0d98c;
+    background:rgba(51,42,24,.8);border:1px dashed rgba(211,171,94,.7);border-radius:6px;padding:4px 14px;
+  }
+  .invite-row .invite-note{flex-basis:100%;font-size:14px;font-weight:700;color:var(--amber)}
+  .invite-copy-btn{
+    appearance:none;cursor:pointer;min-height:48px;padding:10px 18px;border-radius:8px;margin-left:auto;
+    background:var(--teal-deep);border:1px solid var(--teal);color:#fff;font-size:15px;font-weight:800;
+  }
+  .invite-copy-btn:hover{background:#1a655a}
+  .invite-copy-btn.copied{border-color:var(--green);color:#bfe6da}
+  .demo-guide{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(10,16,22,.45)}
+  .demo-guide p{margin:0;color:#d8e2e8;font-size:16px;line-height:1.85}
+  .demo-guide p b{color:#f0d98c}
 
   .contact{border-top:1px solid var(--line-dark);margin-top:40px;padding:36px 0 8px}
   .contact h2{font-size:23px;font-weight:800;margin:0 0 8px}
@@ -720,17 +854,26 @@
         <a class="primary" href="#strategies">전략 12개 보기</a>
         <a class="ghost" href="https://t.me/BANDONGE" target="_blank" rel="noopener">텔레그램 @BANDONGE</a>
       </div>
-      <p class="hero-live">
-        <span class="pulse" aria-hidden="true"></span>
+      <div class="hero-live">
+        <span class="live-badge" data-live-badge><i aria-hidden="true"></i><span data-live-badge-text>LIVE · 연동 확인 중</span></span>
         <strong>실제 퍼포먼스가 실시간으로 연동되고 있습니다</strong>
+        <span class="spark-wrap" aria-hidden="true">
+          <span class="spark-tag">LIVE FLOW</span>
+          <svg class="spark" data-spark viewBox="0 0 300 64" preserveAspectRatio="none">
+            <path class="spark-area" data-spark-area d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8 L300,64 L0,64 Z" />
+            <path class="spark-line" data-spark-line d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" />
+            <circle class="spark-dot" r="4.5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" /></circle>
+          </svg>
+        </span>
+        <span class="live-ago" data-live-ago>연결 확인 중 · 기존 확인 수치 표시 중</span>
         <span class="hero-live-updated" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</span>
-      </p>
+      </div>
       <ul class="hero-chips">
         <li><span class="pulse"></span>AI와 함께 연구·개발 중</li>
         <li><span class="pulse gold"></span>실제 일과 병행 중</li>
         <li><span class="pulse"></span>실제 틱 백테스트 완료</li>
         <li><span class="pulse gold"></span>마틴게일·그리드·물타기 Not Used</li>
-        <li><span class="pulse"></span>아무나 조건 없이 1개월 데모 가능</li>
+        <li><span class="pulse"></span>레퍼럴 계좌 개설 시 1개월 데모 가능</li>
       </ul>
     </div>
   </section>
@@ -779,18 +922,35 @@
         </dl>
       </div>
       <div class="record-col">
-        <p class="record-label">03 · 실시간 퍼포먼스</p>
-        <p class="record-live-phrase"><span class="pulse" aria-hidden="true"></span>실제 퍼포먼스가 실시간으로 연동되고 있습니다</p>
-        <p class="record-live-state" data-live-state>기존 확인 수치 표시 중</p>
-        <div class="record-live-grid">
-          <span class="live-item"><span class="live-label">수익률</span><b class="pos" data-live-field="return_pct">+6.08%</b></span>
-          <span class="live-item"><span class="live-label">PF (손익비)</span><b data-live-field="pf">1.40</b></span>
-          <span class="live-item"><span class="live-label">MDD</span><b data-live-field="mdd_pct">1.15%</b></span>
-          <span class="live-item"><span class="live-label">승률</span><b data-live-field="win_rate">68.84%</b></span>
-          <span class="live-item"><span class="live-label">거래 횟수</span><b data-live-field="trades">138회</b></span>
-          <span class="live-item"><span class="live-label">운용 기간</span><b data-live-field="days">42일</b></span>
+        <div class="live-panel">
+          <div class="live-panel-head">
+            <p class="record-label">03 · 실시간 퍼포먼스</p>
+            <span class="live-badge" data-live-badge><i aria-hidden="true"></i><span data-live-badge-text>LIVE · 연동 확인 중</span></span>
+          </div>
+          <p class="record-live-phrase" style="margin-top:12px">실제 퍼포먼스가 실시간으로 연동되고 있습니다</p>
+          <p class="record-live-state" data-live-state>연결 확인 중 · 기존 확인 수치 표시 중</p>
+          <div class="live-return-row">
+            <span class="live-return-big pos" data-live-field="return_pct">+6.08%</span>
+            <span class="live-return-caption"><b>실시간 수익률</b><span data-live-field="days">42일</span> 운용 결과</span>
+          </div>
+          <div class="spark-wrap" aria-hidden="true">
+            <span class="spark-tag">LIVE FLOW</span>
+            <svg class="spark" data-spark viewBox="0 0 300 64" preserveAspectRatio="none">
+              <path class="spark-area" data-spark-area d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8 L300,64 L0,64 Z" />
+              <path class="spark-line" data-spark-line d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" />
+              <circle class="spark-dot" r="4.5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" /></circle>
+            </svg>
+          </div>
+          <div class="record-live-grid">
+            <span class="live-item"><span class="live-label">PF (손익비)</span><b data-live-field="pf">1.40</b></span>
+            <span class="live-item"><span class="live-label">MDD</span><b data-live-field="mdd_pct">1.15%</b></span>
+            <span class="live-item"><span class="live-label">승률</span><b data-live-field="win_rate">68.84%</b></span>
+            <span class="live-item"><span class="live-label">거래 횟수</span><b data-live-field="trades">138회</b></span>
+            <span class="live-item"><span class="live-label">운용 기간</span><b data-live-field="days">42일</b></span>
+          </div>
+          <p class="live-ago" data-live-ago style="margin-top:16px">연결 확인 중 · 기존 확인 수치 표시 중</p>
+          <p class="record-updated" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</p>
         </div>
-        <p class="record-updated" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</p>
       </div>
     </div>
   </section>
@@ -883,18 +1043,34 @@
 
   <section class="demo" id="demo">
     <h2>전략 데모 안내</h2>
-    <p class="demo-lead">전략을 직접 써보고 싶은 분께 <b>데모</b>를 드립니다.</p>
+    <p class="demo-lead">전략을 직접 써보고 싶은 분께 <b>한 달 데모</b>를 드립니다. 데모는 <b>개발자 레퍼럴 링크로 계좌를 만들어 진행하시는 분</b>께 제공됩니다.</p>
     <div class="demo-box">
-      <p class="demo-free">아무나 <em>조건 없이</em> 한 달간<br />데모를 돌려볼 수 있습니다</p>
+      <p class="demo-free">개발자 레퍼럴 링크로 계좌를 만들면<br /><em>한 달간 데모</em>를 돌려볼 수 있습니다</p>
       <ul class="demo-badges">
-        <li>조건 없음</li>
-        <li>누구나 가능</li>
+        <li>레퍼럴 계좌 개설 시</li>
         <li>1개월 데모</li>
+        <li>초대코드 F7UNAp7i</li>
       </ul>
-      <p>레퍼럴 가입 같은 <b>별도 조건 없이</b>, 누구나 <b>한 달간 데모로 직접 돌려보실 수 있습니다.</b> 먼저 데모로 확인해 보시고, 궁금한 점은 편하게 물어보세요.</p>
+      <p>데모를 쓰시려면 먼저 아래 <b>레퍼럴 링크로 계좌를 만들어</b> 진행해 주세요. 계좌 개설이 확인되면 <b>한 달간 데모로 직접 돌려보실 수 있습니다.</b></p>
+      <p class="demo-referral-note"><span class="ref-state">레퍼럴 링크</span>아래 버튼으로 계좌를 만들어 진행해 주세요. 초대코드 <b>F7UNAp7i</b>를 꼭 넣어주셔야 합니다.<br />투명하게 알려드립니다 — 레퍼럴 링크로 만든 계좌로 거래하시면 <b>수수료 일부가 개발자에게 지급될 수 있습니다.</b></p>
+      <a class="referral-btn" id="referralBtnMain" href="https://www.monetamarkets.com/open-live-account/?affid=MzY2NDEzMjM=" target="_blank" rel="noopener">
+        <span class="cta-main">레퍼럴 링크로 계좌 만들기</span>
+        <span class="cta-sub">Moneta Markets 실제계좌 개설 · 입금은 하지 마세요</span>
+      </a>
+      <div class="invite-row">
+        <span class="invite-label">초대코드</span>
+        <span class="invite-code">F7UNAp7i</span>
+        <button type="button" class="invite-copy-btn" data-copy-text="F7UNAp7i">초대코드 복사</button>
+        <span class="invite-note">계좌를 만들 때 초대코드 F7UNAp7i를 꼭 넣어주셔야 합니다.</span>
+      </div>
+      <div class="demo-guide">
+        <p>링크를 타고 실제계좌를 만드시고 <b>돈은 입금하지 마세요.</b> 그리고 데모 계좌를 만드시고 내가 드린 MT5를 실행해서 백테스팅 및 데모를 돌리시면 됩니다. 참고로 <b>골드 1시간봉에서 최적화</b>되어 있으니 종목이나 타임프레임, 사용자 정보창의 내용들은 공부를 좀 하시면서 보시면 될 것 같아요. <b>한 달간 무료체험</b> 가능하시니 천천히 시간을 가지시고 천천히 보시면 되겠습니다.</p>
+      </div>
       <ol class="demo-steps">
-        <li><span><b>문의하기</b> — <a href="https://t.me/BANDONGE" target="_blank" rel="noopener">텔레그램 @BANDONGE</a> 또는 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bandonge37@gmail.com&amp;su=%5B%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD%5D%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%EB%A5%BC%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%A0%84%EB%9E%B5%EB%AA%85%EC%9D%84%20%EC%95%8C%EB%A0%A4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">메일 bandonge37@gmail.com</a>으로 써보고 싶은 전략을 알려주세요.</span></li>
-        <li><span><b>데모 전달</b> — 조건 확인 없이 데모와 기본세팅 사용법을 안내합니다.</span></li>
+        <li><span><b>문의하기</b> — <a href="https://t.me/BANDONGE" target="_blank" rel="noopener">텔레그램 @BANDONGE</a> 또는 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bandonge37@gmail.com&amp;su=%5B%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD%5D%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%A0%88%ED%8D%BC%EB%9F%B4%20%EB%A7%81%ED%81%AC%EB%A1%9C%20%EA%B3%84%EC%A2%8C%EB%A5%BC%20%EB%A7%8C%EB%93%A4%EA%B3%A0%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%EB%A5%BC%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%A0%84%EB%9E%B5%EB%AA%85%EC%9D%84%20%EC%95%8C%EB%A0%A4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">메일 bandonge37@gmail.com</a>으로 써보고 싶은 전략을 알려주세요. 초대코드 F7UNAp7i를 꼭 넣어주세요.</span></li>
+        <li><span><b>레퍼럴 링크로 실제계좌 개설</b> — 위 버튼으로 실제계좌를 만들되, <b>돈은 입금하지 마세요.</b> 초대코드 <b>F7UNAp7i</b>를 꼭 넣어주셔야 합니다.</span></li>
+        <li><span><b>데모 계좌 만들기</b> — 데모 계좌를 만드시고 내가 드린 MT5를 실행해서 백테스팅 및 데모를 돌리시면 됩니다. 골드 1시간봉에서 최적화되어 있습니다.</span></li>
+        <li><span><b>데모 전달</b> — 계좌 개설이 확인되면 데모와 기본세팅 사용법을 안내합니다.</span></li>
         <li><span><b>한 달간 돌려보기</b> — 한 달 동안 데모로 직접 운용해 보며 결과를 확인해 보세요.</span></li>
       </ol>
     </div>
@@ -968,6 +1144,10 @@
      비어 있는 동안에는 '데모 파일 준비 중'으로 표시됩니다. */
   var DEMO_DOWNLOAD_URL = '';
 
+  /* 레퍼럴 링크 버튼과 초대코드 */
+  var REFERRAL_URL = 'https://www.monetamarkets.com/open-live-account/?affid=MzY2NDEzMjM=';
+  var REFERRAL_INVITE_CODE = 'F7UNAp7i';
+
   var cardsEl = document.getElementById('cards');
   var zodiacEl = document.getElementById('zodiacNav');
   var readout = document.getElementById('zodiacReadout');
@@ -990,6 +1170,13 @@
   var LIVE_FALLBACK = { return_pct: 6.08, pf: 1.40, mdd_pct: 1.15, win_rate: 68.84, trades: 138, days: 42, updated_at: null };
   var liveData = null;
   var liveConnected = false;
+  var liveLastSyncAt = null;   /* 마지막으로 tiger.json을 성공적으로 받아온 시각 (브라우저 기준) */
+  var liveNextFetchAt = null;  /* 다음 자동 갱신 예정 시각 */
+  var liveFetchTimer = null;
+  var displayedReturn = null;  /* 화면에 지금 표시 중인 수익률 (카운트업 시작점) */
+  var returnAnimFrame = null;
+  var SPARK_UP = 'M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8';
+  var SPARK_DOWN = 'M0,12 C40,14 60,22 95,20 C130,18 150,30 185,32 C220,34 245,46 300,56';
 
   function liveNum(v) { var n = Number(v); return isFinite(n) ? n : null; }
   function liveFieldText(field, d) {
@@ -1019,17 +1206,100 @@
       return '마지막 업데이트: ' + String(raw);
     }
   }
-  function refreshLiveDom() {
+  function liveReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function setReturnNodes(value) {
+    document.querySelectorAll('[data-live-field="return_pct"]').forEach(function (node) {
+      node.textContent = (value > 0 ? '+' : '') + value.toFixed(2) + '%';
+      node.classList.toggle('pos', value >= 0);
+      node.classList.toggle('neg', value < 0);
+    });
+  }
+  /* 수익률 카운트업: 이전 표시값에서 새 실제 값까지 굴러간다 */
+  function animateReturnTo(target) {
+    if (returnAnimFrame) cancelAnimationFrame(returnAnimFrame);
+    var from = (displayedReturn == null) ? 0 : displayedReturn;
+    if (liveReducedMotion() || from === target) {
+      displayedReturn = target;
+      setReturnNodes(target);
+      return;
+    }
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var value = from + (target - from) * eased;
+      displayedReturn = value;
+      setReturnNodes(value);
+      if (p < 1) returnAnimFrame = requestAnimationFrame(step);
+      else { displayedReturn = target; setReturnNodes(target); returnAnimFrame = null; }
+    }
+    returnAnimFrame = requestAnimationFrame(step);
+  }
+  function updateSparks(returnPct) {
+    var neg = returnPct != null && returnPct < 0;
+    var line = neg ? SPARK_DOWN : SPARK_UP;
+    document.querySelectorAll('[data-spark]').forEach(function (svg) {
+      svg.classList.toggle('neg', neg);
+      var lineEl = svg.querySelector('[data-spark-line]');
+      var areaEl = svg.querySelector('[data-spark-area]');
+      var motion = svg.querySelector('animateMotion');
+      if (lineEl) lineEl.setAttribute('d', line);
+      if (areaEl) areaEl.setAttribute('d', line + ' L300,64 L0,64 Z');
+      if (motion) motion.setAttribute('path', line);
+    });
+  }
+  function agoText(fromMs) {
+    var sec = Math.max(0, Math.floor((Date.now() - fromMs) / 1000));
+    if (sec < 5) return '방금 전';
+    if (sec < 60) return sec + '초 전';
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min + '분 ' + (sec % 60) + '초 전';
+    var hour = Math.floor(min / 60);
+    if (hour < 24) return hour + '시간 ' + (min % 60) + '분 전';
+    return Math.floor(hour / 24) + '일 ' + (hour % 24) + '시간 전';
+  }
+  /* 1초마다 세는 표시: 마지막 업데이트가 몇 초 전인지 + 다음 갱신까지 남은 시간 */
+  function tickLiveClock() {
+    var d = liveCurrent();
+    var nextSec = liveNextFetchAt ? Math.max(0, Math.ceil((liveNextFetchAt - Date.now()) / 1000)) : null;
+    var nextText = nextSec != null ? ' · 다음 자동 갱신까지 ' + nextSec + '초' : '';
+    var text;
+    if (liveConnected && d.updated_at && !isNaN(new Date(d.updated_at).getTime())) {
+      text = '마지막 업데이트 ' + agoText(new Date(d.updated_at).getTime()) + nextText;
+    } else if (liveConnected && liveLastSyncAt) {
+      text = '실시간 동기화 완료 · ' + agoText(liveLastSyncAt) + ' 확인' + nextText;
+    } else {
+      text = '연결 확인 중 · 기존 확인 수치 표시 중' + (nextSec != null ? ' · 재시도까지 ' + nextSec + '초' : '');
+    }
+    document.querySelectorAll('[data-live-ago]').forEach(function (node) {
+      if (node.textContent !== text) node.textContent = text;
+    });
+  }
+  function refreshLiveDom(changedFields, justSynced) {
     var d = liveCurrent();
     document.querySelectorAll('[data-live-field]').forEach(function (node) {
       var field = node.getAttribute('data-live-field');
+      if (field === 'return_pct') return; /* 수익률은 아래 카운트업이 담당 */
       node.textContent = liveFieldText(field, d);
-      if (field === 'return_pct') {
-        var v = liveNum(d.return_pct);
-        node.classList.toggle('pos', v != null && v >= 0);
-        node.classList.toggle('neg', v != null && v < 0);
-      }
     });
+    var returnValue = liveNum(d.return_pct);
+    if (returnValue != null) {
+      animateReturnTo(returnValue);
+      updateSparks(returnValue);
+    }
+    if (changedFields && changedFields.length && !liveReducedMotion()) {
+      changedFields.forEach(function (field) {
+        document.querySelectorAll('[data-live-field="' + field + '"]').forEach(function (node) {
+          node.classList.remove('flash');
+          void node.offsetWidth; /* 애니메이션 재시작 */
+          node.classList.add('flash');
+          setTimeout(function () { node.classList.remove('flash'); }, 1300);
+        });
+      });
+    }
     document.querySelectorAll('[data-live-heading]').forEach(function (node) {
       node.textContent = '실시간 퍼포먼스 — ' + liveFieldText('days', d) + ' 운용 결과';
     });
@@ -1037,23 +1307,76 @@
       node.textContent = formatUpdatedAt(d.updated_at);
     });
     document.querySelectorAll('[data-live-state]').forEach(function (node) {
-      node.textContent = liveConnected ? '실시간 연결됨 · 60초마다 갱신' : '기존 확인 수치 표시 중';
+      node.textContent = liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중';
     });
-    document.querySelectorAll('.live-box, .live-detail-head').forEach(function (node) {
+    document.querySelectorAll('[data-live-badge-text]').forEach(function (node) {
+      node.textContent = liveConnected ? 'LIVE · 실시간 연동 중' : 'LIVE · 연동 확인 중';
+    });
+    document.querySelectorAll('.hero-live, .live-box, .live-detail-head, .live-panel').forEach(function (node) {
       node.classList.toggle('is-live', liveConnected);
+      if (justSynced && !liveReducedMotion()) {
+        node.classList.remove('just-synced');
+        void node.offsetWidth;
+        node.classList.add('just-synced');
+        setTimeout(function () { node.classList.remove('just-synced'); }, 1250);
+      }
     });
+    tickLiveClock();
+  }
+  function buildSpark() {
+    var wrap = el('span', 'spark-wrap');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(el('span', 'spark-tag', 'LIVE FLOW'));
+    var neg = liveNum(liveCurrent().return_pct) < 0;
+    var line = neg ? SPARK_DOWN : SPARK_UP;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'spark' + (neg ? ' neg' : ''));
+    svg.setAttribute('data-spark', '');
+    svg.setAttribute('viewBox', '0 0 300 64');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    var area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    area.setAttribute('class', 'spark-area');
+    area.setAttribute('data-spark-area', '');
+    area.setAttribute('d', line + ' L300,64 L0,64 Z');
+    var lineEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    lineEl.setAttribute('class', 'spark-line');
+    lineEl.setAttribute('data-spark-line', '');
+    lineEl.setAttribute('d', line);
+    var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('class', 'spark-dot');
+    dot.setAttribute('r', '4.5');
+    var motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+    motion.setAttribute('dur', '3.4s');
+    motion.setAttribute('repeatCount', 'indefinite');
+    motion.setAttribute('path', line);
+    dot.appendChild(motion);
+    svg.appendChild(area);
+    svg.appendChild(lineEl);
+    svg.appendChild(dot);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+  function buildLiveBadge() {
+    var badge = el('span', 'live-badge');
+    badge.setAttribute('data-live-badge', '');
+    var dot = el('i'); dot.setAttribute('aria-hidden', 'true');
+    badge.appendChild(dot);
+    var text = el('span', null, liveConnected ? 'LIVE · 실시간 연동 중' : 'LIVE · 연동 확인 중');
+    text.setAttribute('data-live-badge-text', '');
+    badge.appendChild(text);
+    return badge;
   }
   function buildLiveBox() {
     var d = liveCurrent();
     var box = el('span', 'live-box' + (liveConnected ? ' is-live' : ''));
     var head = el('span', 'live-head');
-    var dot = el('span', 'live-dot'); dot.setAttribute('aria-hidden', 'true');
-    head.appendChild(dot);
+    head.appendChild(buildLiveBadge());
     head.appendChild(el('span', null, '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
-    var state = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 갱신' : '기존 확인 수치 표시 중');
+    var state = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
     state.setAttribute('data-live-state', '');
     head.appendChild(state);
     box.appendChild(head);
+    box.appendChild(buildSpark());
     var grid = el('span', 'live-grid');
     [['return_pct', '수익률'], ['pf', 'PF (손익비)'], ['mdd_pct', 'MDD'],
      ['win_rate', '승률'], ['trades', '거래 횟수'], ['days', '운용 기간']].forEach(function (f) {
@@ -1066,6 +1389,10 @@
       grid.appendChild(item);
     });
     box.appendChild(grid);
+    var ago = el('span', 'live-ago', '연결 확인 중 · 기존 확인 수치 표시 중');
+    ago.setAttribute('data-live-ago', '');
+    ago.style.marginTop = '12px';
+    box.appendChild(ago);
     var updated = el('span', 'live-updated', formatUpdatedAt(d.updated_at));
     updated.setAttribute('data-live-updated', '');
     box.appendChild(updated);
@@ -1091,7 +1418,8 @@
       for (var i = 0; i < required.length; i++) {
         if (liveNum(mod[required[i]]) == null) throw new Error('invalid ' + required[i]);
       }
-      liveData = {
+      var prev = liveCurrent();
+      var next = {
         return_pct: liveNum(mod.return_pct),
         pf: liveNum(mod.pf),
         mdd_pct: liveNum(mod.mdd_pct),
@@ -1100,14 +1428,29 @@
         days: liveNum(mod.days) != null ? liveNum(mod.days) : LIVE_FALLBACK.days,
         updated_at: mod.updated_at || json.updated_at || null
       };
+      /* 실제로 바뀐 숫자만 번쩍인다 */
+      var changed = ['return_pct', 'pf', 'mdd_pct', 'win_rate', 'trades', 'days'].filter(function (f) {
+        return liveNum(prev[f]) !== liveNum(next[f]);
+      });
+      liveData = next;
       liveConnected = true;
-      refreshLiveDom();
+      liveLastSyncAt = Date.now();
+      refreshLiveDom(changed, true);
     }).catch(function () {
       /* 실패하면 기존 확인 수치를 그대로 두고, 다음 주기에 다시 시도한다. */
       if (!liveConnected) refreshLiveDom();
     }).then(function () {
       if (timer) clearTimeout(timer);
     });
+  }
+  function scheduleLiveFetch() {
+    if (liveFetchTimer) clearTimeout(liveFetchTimer);
+    liveNextFetchAt = Date.now() + 60000;
+    liveFetchTimer = setTimeout(function () {
+      fetchLivePerformance();
+      scheduleLiveFetch();
+    }, 60000);
+    tickLiveClock();
   }
 
   STRATEGIES.forEach(function (s, i) {
@@ -1417,12 +1760,15 @@
       liveHeading.setAttribute('data-live-heading', '');
       body.appendChild(liveHeading);
       var liveHead = el('div', 'live-detail-head' + (liveConnected ? ' is-live' : ''));
-      var liveDot = el('span', 'live-dot'); liveDot.setAttribute('aria-hidden', 'true');
-      liveHead.appendChild(liveDot);
       liveHead.appendChild(el('span', null, '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
-      var liveState = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 갱신' : '기존 확인 수치 표시 중');
+      liveHead.appendChild(buildLiveBadge());
+      var liveState = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
       liveState.setAttribute('data-live-state', '');
       liveHead.appendChild(liveState);
+      liveHead.appendChild(buildSpark());
+      var liveAgo = el('span', 'live-ago', '연결 확인 중 · 기존 확인 수치 표시 중');
+      liveAgo.setAttribute('data-live-ago', '');
+      liveHead.appendChild(liveAgo);
       var liveUpdated = el('span', 'live-updated', formatUpdatedAt(liveD.updated_at));
       liveUpdated.setAttribute('data-live-updated', '');
       liveHead.appendChild(liveUpdated);
@@ -1505,7 +1851,7 @@
     }
 
     var cta = el('div', 'detail-cta');
-    var tryBtn = ctaButton('cta-btn cta-try', '이 전략 사용해보기', '조건 없이 1개월 데모');
+    var tryBtn = ctaButton('cta-btn cta-try', '이 전략 사용해보기', '레퍼럴 계좌 개설 시 1개월 데모');
     tryBtn.addEventListener('click', function () { openDemo(s); });
     cta.appendChild(tryBtn);
     var contactBtn = ctaButton('cta-btn cta-contact', '연락하기', '이메일 · 텔레그램');
@@ -1554,6 +1900,58 @@
     if (heading) heading.focus();
   }
 
+  function buildReferralButton() {
+    if (REFERRAL_URL) {
+      var a = ctaLink('referral-btn', REFERRAL_URL, '레퍼럴 링크로 계좌 만들기', 'Moneta Markets 실제계좌 개설 · 입금은 하지 마세요');
+      a.target = '_blank';
+      a.rel = 'noopener';
+      return a;
+    }
+    var pending = ctaButton('referral-btn is-pending', '레퍼럴 링크로 계좌 만들기', '준비 중 · 연락 주시면 안내해 드립니다');
+    pending.disabled = true;
+    pending.setAttribute('aria-disabled', 'true');
+    return pending;
+  }
+  function buildReferralNote() {
+    var note = el('p', 'demo-referral-note');
+    note.appendChild(el('span', 'ref-state', REFERRAL_URL ? '레퍼럴 링크' : '레퍼럴 링크 준비 중'));
+    note.appendChild(document.createTextNode(
+      '아래 버튼으로 계좌를 만들어 진행해 주세요. 초대코드 ' + REFERRAL_INVITE_CODE + '를 꼭 넣어주셔야 합니다.'));
+    note.appendChild(el('br'));
+    note.appendChild(document.createTextNode('투명하게 알려드립니다 — 레퍼럴 링크로 만든 계좌로 거래하시면 '));
+    note.appendChild(el('b', null, '수수료 일부가 개발자에게 지급될 수 있습니다.'));
+    return note;
+  }
+
+  function buildInviteRow() {
+    var row = el('div', 'invite-row');
+    row.appendChild(el('span', 'invite-label', '초대코드'));
+    row.appendChild(el('span', 'invite-code', REFERRAL_INVITE_CODE));
+    var copy = el('button', 'invite-copy-btn', '초대코드 복사');
+    copy.type = 'button';
+    copy.setAttribute('data-copy-text', REFERRAL_INVITE_CODE);
+    row.appendChild(copy);
+    row.appendChild(el('span', 'invite-note',
+      '계좌를 만들 때 초대코드 ' + REFERRAL_INVITE_CODE + '를 꼭 넣어주셔야 합니다.'));
+    return row;
+  }
+  function buildDemoGuide() {
+    var guide = el('div', 'demo-guide');
+    var p = el('p');
+    p.appendChild(document.createTextNode('링크를 타고 실제계좌를 만드시고 '));
+    p.appendChild(el('b', null, '돈은 입금하지 마세요.'));
+    p.appendChild(document.createTextNode(
+      ' 그리고 데모 계좌를 만드시고 내가 드린 MT5를 실행해서 백테스팅 및 데모를 돌리시면 됩니다. 참고로 '));
+    p.appendChild(el('b', null, '골드 1시간봉에서 최적화'));
+    p.appendChild(document.createTextNode(
+      '되어 있으니 종목이나 타임프레임, 사용자 정보창의 내용들은 공부를 좀 하시면서 보시면 될 것 같아요. '));
+    p.appendChild(el('b', null, '한 달간 무료체험'));
+    p.appendChild(document.createTextNode(
+      ' 가능하시니 천천히 시간을 가지시고 천천히 보시면 되겠습니다.'));
+    guide.appendChild(p);
+    return guide;
+  }
+
   function buildDemo(s) {
     var frag = document.createDocumentFragment();
     var strategyName = s.name || (s.glyph + ' ' + s.animal + ' 전략');
@@ -1569,18 +1967,21 @@
 
     var box = el('div', 'demo-box');
     var free = el('p', 'demo-free');
-    free.appendChild(document.createTextNode('아무나 '));
-    free.appendChild(el('em', null, '조건 없이'));
-    free.appendChild(document.createTextNode(' 한 달간'));
+    free.appendChild(document.createTextNode('개발자 레퍼럴 링크로 계좌를 만들면'));
     free.appendChild(el('br'));
-    free.appendChild(document.createTextNode('데모를 돌려볼 수 있습니다'));
+    free.appendChild(el('em', null, '한 달간 데모'));
+    free.appendChild(document.createTextNode('를 돌려볼 수 있습니다'));
     box.appendChild(free);
     var badges = el('ul', 'demo-badges');
-    ['조건 없음', '누구나 가능', '1개월 데모'].forEach(function (t) {
+    ['레퍼럴 계좌 개설 시', '1개월 데모', '초대코드 ' + REFERRAL_INVITE_CODE].forEach(function (t) {
       badges.appendChild(el('li', null, t));
     });
     box.appendChild(badges);
-    box.appendChild(richP([['t','레퍼럴 가입 같은 '],['b','별도 조건 없이'],['t',', 누구나 '],['b','한 달간 데모로 직접 돌려보실 수 있습니다.'],['t',' 먼저 데모 계정으로 확인해 보시고, 궁금한 점은 편하게 물어보세요.']]));
+    box.appendChild(richP([['t','데모를 쓰시려면 먼저 '],['b','개발자 레퍼럴 링크로 계좌를 만들어'],['t',' 진행해 주세요. 계좌 개설이 확인되면 '],['b','한 달간 데모로 직접 돌려보실 수 있습니다.']]));
+    box.appendChild(buildReferralNote());
+    box.appendChild(buildReferralButton());
+    box.appendChild(buildInviteRow());
+    box.appendChild(buildDemoGuide());
     body.appendChild(box);
 
     body.appendChild(el('h3', null, '데모 파일 다운로드'));
@@ -1594,14 +1995,14 @@
       pending.setAttribute('aria-disabled', 'true');
       body.appendChild(pending);
     }
-    var note = richP([['t','지금은 아래 '],['b','이메일이나 텔레그램으로 데모 파일을 요청'],['t','해 주세요. 써보고 싶은 전략명을 함께 알려주시면 데모와 기본세팅 사용법을 안내합니다.']]);
+    var note = richP([['t','계좌 개설이나 데모가 막히면 아래 '],['b','이메일이나 텔레그램으로 연락'],['t','해 주세요. 써보고 싶은 전략명을 함께 알려주시면 안내합니다.']]);
     note.className = 'demo-request-note';
     body.appendChild(note);
 
     var requestRow = el('div', 'request-row');
     var mailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=bandonge37@gmail.com'
       + '&su=' + encodeURIComponent('[데모 요청] ' + strategyName)
-      + '&body=' + encodeURIComponent('안녕하세요. ' + strategyName + ' 전략 데모를 써보고 싶습니다.\n데모 파일과 기본세팅 사용법을 안내해 주세요.');
+      + '&body=' + encodeURIComponent('안녕하세요. 레퍼럴 링크로 계좌를 만들고 ' + strategyName + ' 전략 데모를 써보고 싶습니다.\n레퍼럴 링크와 데모 파일, 기본세팅 사용법을 안내해 주세요.');
     var mailLink = ctaLink('cta-btn cta-contact', mailHref, '이메일로 데모 요청하기', 'bandonge37@gmail.com');
     mailLink.target = '_blank';
     mailLink.rel = 'noopener';
@@ -1619,7 +2020,9 @@
     body.appendChild(el('h3', null, '설치 · 사용 순서'));
     var steps = el('ol', 'demo-steps');
     [
-      [['b','데모 파일 받기'],['t',' — 위 다운로드 버튼, 또는 이메일·텔레그램 요청으로 데모 파일과 기본세팅을 받습니다.']],
+      [['b','레퍼럴 링크로 실제계좌 만들기'],['t',' — 위 버튼으로 실제계좌를 만들되, '],['b','돈은 입금하지 마세요.'],['t',' 초대코드 '],['b', REFERRAL_INVITE_CODE],['t','를 꼭 넣어주셔야 합니다.']],
+      [['b','데모 계좌 만들기'],['t',' — 데모 계좌를 만드시고 내가 드린 MT5를 실행해서 백테스팅 및 데모를 돌리시면 됩니다. 골드 1시간봉에서 최적화되어 있습니다.']],
+      [['b','데모 파일 받기'],['t',' — 계좌 개설이 확인되면 데모 파일과 기본세팅을 받습니다.']],
       [['b','MT5에 넣기'],['t',' — MT5에서 '],['b','파일 → 데이터 폴더 열기 → MQL5 → Experts'],['t',' 폴더에 데모 파일을 복사한 뒤 MT5를 다시 시작합니다.']],
       [['b','차트에 올리기'],['t',' — '],['b', s.sub ? s.sub + ' 차트' : '안내받은 종목·시간봉 차트'],['t','에 EA를 올리고, 상단의 '],['b','자동매매 버튼'],['t','을 켭니다.']],
       [['b','한 달간 돌려보기'],['t',' — '],['b','데모 계정'],['t','으로 한 달 동안 직접 운용해 보며 결과를 확인합니다.']]
@@ -1719,9 +2122,9 @@
   }
 
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-copy-email]') : null;
+    var btn = e.target.closest ? e.target.closest('[data-copy-email], [data-copy-text]') : null;
     if (!btn) return;
-    var email = btn.getAttribute('data-copy-email');
+    var email = btn.getAttribute('data-copy-email') || btn.getAttribute('data-copy-text');
     var original = btn.textContent;
     function done(ok) {
       btn.textContent = ok ? '복사됐습니다 ✓ ' + email : email;
@@ -1745,16 +2148,29 @@
       done(ok);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(function () { done(true); }, fallback);
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (!settled) { settled = true; fallback(); }
+      }, 900);
+      navigator.clipboard.writeText(email).then(function () {
+        if (!settled) { settled = true; clearTimeout(guard); done(true); }
+      }, function () {
+        if (!settled) { settled = true; clearTimeout(guard); fallback(); }
+      });
     } else {
       fallback();
     }
   });
 
+  refreshLiveDom(); /* 첫 화면 수익률 카운트업 */
   fetchLivePerformance();
-  setInterval(fetchLivePerformance, 60000);
+  scheduleLiveFetch();
+  setInterval(tickLiveClock, 1000);
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) fetchLivePerformance();
+    if (!document.hidden) {
+      fetchLivePerformance();
+      scheduleLiveFetch();
+    }
   });
 })();
 </script>
