@@ -184,6 +184,27 @@
   }
   .legal-banner b{color:#ffb4a8}
   .legal-banner span{display:block;margin-top:8px;font-size:16px;font-weight:700;color:#f0d8d2;line-height:1.65}
+  .gift-note{
+    margin-top:16px;padding:30px 36px 26px;border:1px solid rgba(211,171,94,.7);border-radius:14px;
+    background:linear-gradient(135deg,rgba(23,51,47,.72),rgba(26,21,12,.88) 68%);
+    box-shadow:0 22px 48px rgba(0,0,0,.38);
+  }
+  .gift-note h2{
+    margin:0 0 14px;font-size:clamp(24px,3.6vw,34px);font-weight:800;line-height:1.35;
+    letter-spacing:-.02em;color:#fff;
+  }
+  .gift-note h2 em{font-style:normal;color:var(--amber)}
+  .gift-note p{margin:0 0 12px;font-size:clamp(16.5px,2.2vw,18.5px);line-height:1.85;color:#d8e2e8}
+  .gift-note p b{color:#fff}
+  .gift-note p .gold{color:#f0d98c;font-weight:800}
+  .gift-note .gift-sign{
+    margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(211,171,94,.4);
+    font-size:clamp(17px,2.4vw,20px);font-weight:800;line-height:1.6;color:#f0e2bd;text-align:right;
+  }
+  @media (max-width:640px){
+    .gift-note{padding:24px 22px 22px}
+    .gift-note .gift-sign{text-align:left}
+  }
   .bt-notice{
     display:block;margin:14px 0 10px;padding:14px 16px;border:1px solid rgba(211,171,94,.65);
     border-radius:9px;background:rgba(51,42,24,.55);color:#f0e2bd;font-size:15.5px;font-weight:700;line-height:1.7;
@@ -957,6 +978,22 @@
     금융회사가 아니며 개별 투자상담·자금운용을 하지 않습니다.
     <b>원금 손실이 발생할 수 있고 손실은 사용자에게 귀속됩니다.</b>
     <span>이 페이지는 개인 연구 기록입니다. 개인 맞춤 설정, 매매 신호 제공, 대신 운용, 수익 보장은 하지 않습니다.</span>
+  </section>
+
+  <section class="gift-note" aria-label="백테스트 결과를 대하는 자세에 대한 개발자의 당부">
+    <h2>높은 수익률이 나와도, <em>백테스트 결과만 믿지 마세요</em></h2>
+    <p>
+      높은 수익률이 나온 종목들은 <b>실제 백테스트 결과</b>이지, <b>실제 수익을 보장하지 않습니다.</b>
+      데이터를 <span class="gold">100% 틱</span>으로 처리하고, 딜레이를 현재 시스템에 맞추고,
+      <span class="gold">‘실제 모든 틱’</span>으로 설정해 실제와 같은 환경에서 백테스트했더라도,
+      실제 거래 환경은 백테스트와 다를 수밖에 없습니다. <b>슬리피지와 스프레드 때문입니다.</b>
+    </p>
+    <p>
+      그러니 백테스트 결과만 믿지 마시고, <b>오랜 시간 데모로 돌려보세요.</b>
+      실거래를 권유하지 않지만, 스스로 판단해 실제 금액을 넣으실 때도
+      <span class="gold">반드시 소액으로 시작하시길 바랍니다.</span>
+    </p>
+    <p class="gift-sign">— 이 말은 진심에서 우러나는 오랜 경험에서 드리는 선물입니다.</p>
   </section>
 
   <div class="ticker" aria-label="주요 검증 수치">
