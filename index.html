@@ -177,6 +177,37 @@
     .main-warning .warn-icon svg{width:30px;height:30px}
   }
 
+  .legal-banner{
+    margin-top:16px;padding:22px 26px;border:2px solid rgba(224,122,109,.75);border-radius:14px;
+    background:linear-gradient(180deg,rgba(84,32,26,.55),rgba(40,20,18,.82));
+    font-size:clamp(19px,2.7vw,25px);font-weight:800;line-height:1.55;letter-spacing:-.015em;color:#fff;
+  }
+  .legal-banner b{color:#ffb4a8}
+  .legal-banner span{display:block;margin-top:8px;font-size:16px;font-weight:700;color:#f0d8d2;line-height:1.65}
+  .bt-notice{
+    display:block;margin:14px 0 10px;padding:14px 16px;border:1px solid rgba(211,171,94,.65);
+    border-radius:9px;background:rgba(51,42,24,.55);color:#f0e2bd;font-size:15.5px;font-weight:700;line-height:1.7;
+  }
+  .bt-notice b{color:#fff}
+  .list-legal{margin:0 0 18px}
+  .live-disclaimer{
+    flex-basis:100%;display:block;padding:10px 12px;border:1px solid rgba(211,171,94,.6);border-radius:8px;
+    background:rgba(51,42,24,.62);color:#ffe9b8;font-size:14.5px;font-weight:800;line-height:1.6;
+  }
+  .hero-live .live-disclaimer{font-size:14px}
+  .demo-legal{
+    margin:0 0 16px;padding:16px 18px;border:2px solid rgba(211,171,94,.7);border-radius:10px;
+    background:rgba(51,42,24,.6);color:#fff;font-size:17px;font-weight:800;line-height:1.65;
+  }
+  .demo-legal b{color:var(--amber)}
+  .cert-selftest{
+    display:inline-block;margin:14px auto 2px;padding:9px 18px;border:2px solid rgba(255,233,184,.9);border-radius:999px;
+    background:rgba(90,64,10,.55);color:#fff3c4;font-size:clamp(15px,2.6vw,19px);font-weight:800;letter-spacing:.02em;line-height:1.45;
+  }
+  .cert-bt-note{
+    max-width:620px;margin:16px auto 0;padding:12px 14px;border:1px solid rgba(211,171,94,.55);border-radius:8px;
+    background:rgba(51,42,24,.45);color:#f0e2bd;font-size:14px;font-weight:700;line-height:1.65;text-align:left;
+  }
   .hero-under{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
   .lab-figure{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;min-height:280px;background:#0a1016}
   .lab-figure img{
@@ -872,9 +903,10 @@
       <p class="lead">
         <b>10년의 실전경험</b>과 <b>3년의 연구개발</b>.
         실제 일을 하면서, 남는 시간에는 <b>AI와 함께</b> MT5 자동매매 전략을 꾸준히 연구하고 개발합니다.
-        만드는 이유는 하나, <b>졸업</b>입니다. 혼자만이 아니라
-        <b>모두 함께 일찍 졸업</b>하고 싶어서, 12지신 기본세팅 전략 <b>12개</b>의
-        실제 실행 결과만 <b>기간과 조건을 함께</b> 공개합니다.
+        만드는 이유는 하나, 개인적인 목표인 <b>졸업</b>입니다. 혼자만이 아니라
+        과정을 나누고 싶어서, 12지신 기본세팅 전략 <b>12개</b>의
+        <b>개인 연구 기록</b>을 <b>기간과 조건을 함께</b> 공개합니다.
+        ‘졸업’은 목표를 표현한 말일 뿐, 수익이나 졸업을 보장한다는 뜻이 아닙니다.
       </p>
       <div class="hero-cta">
         <a class="primary" href="#strategies">전략 12개 보기</a>
@@ -883,7 +915,8 @@
       <div class="hero-live">
         <span class="live-badge" data-live-badge><i aria-hidden="true"></i><span data-live-badge-text>LIVE · 연동 확인 중</span></span>
         <span class="live-updated-inline" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</span>
-        <strong>실제 퍼포먼스가 실시간으로 연동되고 있습니다</strong>
+        <strong>개발자 계좌 기록이 연동되어 표시됩니다</strong>
+        <span class="live-disclaimer">개발자 계좌 기록이며 사용자의 수익이 아니고 변동될 수 있습니다. 미실현 손익이 포함될 수 있으며, 같은 결과가 재현된다는 뜻이 아닙니다.</span>
         <span class="spark-wrap" aria-hidden="true">
           <span class="spark-tag">LIVE FLOW</span>
           <svg class="spark" data-spark viewBox="0 0 300 64" preserveAspectRatio="none">
@@ -910,14 +943,20 @@
     </span>
     <div>
       <p class="warn-main">백테스트는 과거 시뮬레이션이며 실제 수익이 아닙니다.<br />미래 수익을 보장하지 않습니다.</p>
-      <p class="warn-sub">꼭 <b>충분한 데모</b>를 돌려서 <b>확신이 설 때만</b> 실제 <b>소액</b>으로 투자를 시작하세요.</p>
+      <p class="warn-sub"><b>데모 환경에서만</b> 충분히 확인해 보세요. 이 페이지는 <b>실거래를 권유하지 않습니다.</b></p>
     </div>
+  </section>
+
+  <section class="legal-banner" aria-label="금융회사 아님 및 손실 귀속 안내">
+    금융회사가 아니며 개별 투자상담·자금운용을 하지 않습니다.
+    <b>원금 손실이 발생할 수 있고 손실은 사용자에게 귀속됩니다.</b>
+    <span>이 페이지는 개인 연구 기록입니다. 개인 맞춤 설정, 매매 신호 제공, 대신 운용, 수익 보장은 하지 않습니다.</span>
   </section>
 
   <div class="ticker" aria-label="주요 검증 수치">
     <div class="ticker-track">
-      <p><b>KHD TIGER · SWING BREAKOUT</b><span class="sep">◆</span>GOLD + BTC · H1<span class="sep">◆</span>가격 흐름 6개 구역으로 나눠 돌파 방향 판단<span class="sep">◆</span>실틱 백테스트 <span class="up">+375.8%</span><span class="sep">◆</span>PF <b>1.49</b><span class="sep">◆</span>Equity MDD <b>7.63%</b><span class="sep">◆</span>승률 <b>61.24%</b><span class="sep">◆</span>거래 <b>3,444회</b><span class="sep">◆</span><span class="up">실제 퍼포먼스가 실시간으로 연동되고 있습니다</span><span class="sep">◆</span>마틴게일·그리드·물타기 <b>Not Used</b><span class="sep">◆</span>12지신 기본세팅 <b>12개</b><span class="sep">◆</span></p>
-      <p aria-hidden="true"><b>KHD TIGER · SWING BREAKOUT</b><span class="sep">◆</span>GOLD + BTC · H1<span class="sep">◆</span>가격 흐름 6개 구역으로 나눠 돌파 방향 판단<span class="sep">◆</span>실틱 백테스트 <span class="up">+375.8%</span><span class="sep">◆</span>PF <b>1.49</b><span class="sep">◆</span>Equity MDD <b>7.63%</b><span class="sep">◆</span>승률 <b>61.24%</b><span class="sep">◆</span>거래 <b>3,444회</b><span class="sep">◆</span><span class="up">실제 퍼포먼스가 실시간으로 연동되고 있습니다</span><span class="sep">◆</span>마틴게일·그리드·물타기 <b>Not Used</b><span class="sep">◆</span>12지신 기본세팅 <b>12개</b><span class="sep">◆</span></p>
+      <p><b>KHD TIGER · SWING BREAKOUT</b><span class="sep">◆</span>GOLD + BTC · H1<span class="sep">◆</span>가격 흐름 6개 구역으로 나눠 돌파 방향 판단<span class="sep">◆</span>실틱 백테스트 <span class="up">+375.8%</span><span class="sep">◆</span>PF <b>1.49</b><span class="sep">◆</span>Equity MDD <b>7.63%</b><span class="sep">◆</span>승률 <b>61.24%</b><span class="sep">◆</span>거래 <b>3,444회</b><span class="sep">◆</span><span class="up">개발자 계좌 기록이 연동되어 표시됩니다</span><span class="sep">◆</span>마틴게일·그리드·물타기 <b>Not Used</b><span class="sep">◆</span>12지신 기본세팅 <b>12개</b><span class="sep">◆</span></p>
+      <p aria-hidden="true"><b>KHD TIGER · SWING BREAKOUT</b><span class="sep">◆</span>GOLD + BTC · H1<span class="sep">◆</span>가격 흐름 6개 구역으로 나눠 돌파 방향 판단<span class="sep">◆</span>실틱 백테스트 <span class="up">+375.8%</span><span class="sep">◆</span>PF <b>1.49</b><span class="sep">◆</span>Equity MDD <b>7.63%</b><span class="sep">◆</span>승률 <b>61.24%</b><span class="sep">◆</span>거래 <b>3,444회</b><span class="sep">◆</span><span class="up">개발자 계좌 기록이 연동되어 표시됩니다</span><span class="sep">◆</span>마틴게일·그리드·물타기 <b>Not Used</b><span class="sep">◆</span>12지신 기본세팅 <b>12개</b><span class="sep">◆</span></p>
     </div>
   </div>
 
@@ -930,8 +969,8 @@
 
   <section class="story" aria-label="이 전략들을 만드는 이유">
     <div class="story-head">
-      <h2>졸업을 위해, <em>오늘도 만들고 있습니다</em></h2>
-      <p>화려한 광고가 아니라, 실제로 일하면서 개발하는 한 사람의 이야기입니다.</p>
+      <h2>개인 목표를 향해, <em>오늘도 만들고 있습니다</em></h2>
+      <p>화려한 광고가 아니라, 실제로 일하면서 개발하는 한 사람의 개인 연구 기록입니다. 수익이나 졸업을 보장하지 않습니다.</p>
     </div>
     <div class="story-grid">
       <div class="story-item">
@@ -946,13 +985,13 @@
       </div>
       <div class="story-item">
         <span class="no">03 · 졸업</span>
-        <h3><em>졸업</em>을 하기 위해<br />만들고 있습니다</h3>
-        <p>이 전략들을 만드는 이유는 분명합니다. 언젠가 일에서 <b>졸업</b>하기 위해서입니다. 그래서 과장 없이, 실제로 실행한 결과만 기록합니다.</p>
+        <h3>개인 목표인 <em>졸업</em>을 향해<br />만들고 있습니다</h3>
+        <p>이 전략들을 만드는 이유는 분명합니다. 언젠가 일에서 <b>졸업</b>하고 싶은 개인적인 목표 때문입니다. 그래서 과장 없이, 실제로 실행한 기록만 남깁니다. 이 목표가 달성된다는 보장은 없습니다.</p>
       </div>
       <div class="story-item">
         <span class="no">04 · 모두 함께</span>
-        <h3>혼자가 아니라<br /><em>모두 같이 졸업</em>합시다</h3>
-        <p>혼자 조용히 졸업하는 게 목표가 아닙니다. 같은 꿈을 가진 분들과 과정을 나누며, <b>모두 함께 일찍 졸업</b>하기를 바랍니다.</p>
+        <h3>혼자가 아니라<br /><em>과정을 함께</em> 나눕니다</h3>
+        <p>혼자 조용히 가는 게 목표가 아닙니다. 같은 꿈을 가진 분들과 연구 과정을 나누고 싶습니다. 다만 누구의 수익이나 졸업을 보장하는 것은 아닙니다.</p>
       </div>
     </div>
   </section>
@@ -977,6 +1016,7 @@
     </div>
   </div>
 
+  <p class="bt-notice list-legal"><b>백테스트 수치 안내:</b> 실제 과거 데이터로 실행한 시뮬레이션이며 실제 체결·운용실적이 아닙니다. 최적화된 설정의 과거 결과라 미래 성과와 다를 수 있고 스프레드·슬리피지·수수료·시장 환경에 따라 결과가 달라집니다. 아래 카드의 수치는 모두 이 안내에 해당합니다.</p>
   <div class="cards" id="cards"></div>
 
 
@@ -989,7 +1029,7 @@
         <span class="fire">파이어족을 꿈꾸며 같이 정보를 나누고자 하는 것이 목적입니다.</span>
       </p>
       <p>
-        그렇게 만든 MT5 자동매매 전략을 백테스트와 실제 운용으로 검증하고 있습니다.
+        그렇게 만든 MT5 자동매매 전략을 과거 데이터 시뮬레이션과 개발자 계좌 기록으로 점검하고 있습니다.
         전략 12개를 12지신 기본세팅으로 나눠 운용·개발 중이며,
         이 페이지는 그 과정과 결과를 모아 둔 개인 기록입니다.
       </p>
@@ -999,11 +1039,11 @@
         혼자였다면 오래 걸렸을 일을 AI와 함께 조금씩, 그러나 멈추지 않고 앞으로 나아가고 있습니다.
       </p>
       <p>
-        이 모든 걸 만드는 이유는 <b>졸업</b>입니다. 언젠가 일에서 졸업하고 싶어서,
-        오늘도 전략을 만들고 검증합니다. 그리고 그 졸업은 혼자만이 아니라
-        <b>모두 함께 일찍</b> 했으면 합니다. 그래서 과정과 결과를 이 페이지에 그대로 공개합니다.
+        이 모든 걸 만드는 이유는 개인적인 목표인 <b>졸업</b>입니다. 언젠가 일에서 졸업하고 싶어서,
+        오늘도 전략을 만들고 점검합니다. 과정은 혼자만이 아니라 함께 나누고 싶어
+        이 페이지에 개인 연구 기록으로 공개합니다. 수익이나 졸업을 보장하지는 않습니다.
       </p>
-      <p>궁금한 점은 아래 메일이나 텔레그램으로 편하게 물어보세요. 같이 졸업합시다.</p>
+      <p>데모 파일 사용법이 궁금하면 아래 메일이나 텔레그램으로 물어보세요. 개별 투자상담이나 개인 맞춤 설정은 하지 않습니다.</p>
       <p class="sig">— 반반한동이의 개발연구실 · KHD</p>
     </div>
     <div>
@@ -1011,8 +1051,10 @@
       <ol class="principles">
         <li><span><b>실행한 결과만</b> 올립니다. 추정 수익률은 적지 않습니다.</span></li>
         <li><span>수치에는 <b>기간과 검증 조건</b>을 함께 적습니다.</span></li>
-        <li><span>백테스트, 시뮬레이션, 실제 운용을 <b>구분해서</b> 표시합니다.</span></li>
+        <li><span>백테스트 시뮬레이션과 개발자 계좌 기록을 <b>구분해서</b> 표시합니다.</span></li>
         <li><span>검증이 끝나지 않은 전략은 <b>준비 중</b>으로 둡니다.</span></li>
+        <li><span><b>금융회사가 아니며</b> 개별 투자상담·개인 맞춤 설정·대신 운용을 하지 않습니다.</span></li>
+        <li><span>원금 손실이 발생할 수 있고, <b>손실은 사용자에게 귀속</b>됩니다.</span></li>
       </ol>
     </div>
   </section>
@@ -1022,6 +1064,7 @@
     <h2>전략 데모 안내</h2>
     <p class="demo-lead">전략을 직접 써보고 싶은 분은 <b>연락 주세요.</b> <b>연락 후 데모 파일을 보내드리며, 1개월간 데모 테스트</b>를 해보실 수 있습니다.</p>
     <div class="demo-box">
+      <p class="demo-legal"><b>데모 테스트 전용</b>입니다. 실거래 권유가 아니며, 개인 맞춤 설정·개별 투자상담·대신 운용은 하지 않습니다. 설정과 사용 여부는 사용자가 직접 판단해야 합니다.</p>
       <p class="demo-free">연락 주시면<br /><em>한 달간 데모 테스트</em>용 파일을 보내드립니다</p>
       <ul class="demo-badges">
         <li>연락 후 데모 파일 제공</li>
@@ -1032,12 +1075,12 @@
       <div class="demo-why">
         <div>
           <h3>왜 데모 테스트가 필요한가요?</h3>
-          <p>백테스트는 <b>과거 데이터로 실행한 시뮬레이션</b>이라 실제 운용 환경과는 차이가 날 수 있습니다. 시세·스프레드·체결 조건에 따라 결과가 달라질 수 있어, <b>데모 환경에서 먼저 충분히 확인</b>해 보시길 권합니다.</p>
+          <p>백테스트는 <b>과거 데이터로 실행한 시뮬레이션</b>이라 실제 운용 환경과는 차이가 날 수 있습니다. 시세·스프레드·체결 조건에 따라 결과가 달라질 수 있어, <b>데모 환경에서만 충분히 확인</b>해 보세요. 실거래를 권유하지 않습니다.</p>
         </div>
         <div>
           <h3>결과를 보실 때 유의해 주세요</h3>
           <p>이 페이지의 백테스트 수치는 <b>실제 수익이 아니며, 미래 수익을 보장하지 않습니다.</b> 전략별 인증서도 <b>개발자 자체 검증 기록</b>이며, 금융기관이나 공식 기관의 인증이 아닙니다.</p>
-          <p class="demo-why-note">데모 테스트 결과도 실제 운용 결과를 보장하지 않습니다. <b>충분히 확인하신 뒤 신중하게 판단해 주세요.</b></p>
+          <p class="demo-why-note">데모 테스트 결과도 어떤 결과를 보장하지 않습니다. <b>충분히 확인하신 뒤 신중하게 판단해 주세요.</b></p>
         </div>
       </div>
       <div class="demo-guide">
@@ -1046,7 +1089,7 @@
       <ol class="demo-steps">
         <li><span><b>연락해서 파일 받기</b> — <a href="https://t.me/BANDONGE" target="_blank" rel="noopener">텔레그램 @BANDONGE</a> 또는 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bandonge37@gmail.com&amp;su=%5B%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD%5D%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%20%ED%8C%8C%EC%9D%BC%20%EC%9A%94%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%EB%A5%BC%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EB%8D%B0%EB%AA%A8%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94.%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%A0%84%EB%9E%B5%EB%AA%85%EC%9D%84%20%EC%95%8C%EB%A0%A4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">메일 bandonge37@gmail.com</a>으로 써보고 싶은 전략명을 알려주세요.</span></li>
         <li><span><b>데모 파일 전달</b> — 연락 후 데모 파일과 기본세팅 사용법을 보내드립니다.</span></li>
-        <li><span><b>한 달간 돌려보기</b> — 받으신 파일로 MT5에서 백테스팅 및 데모 테스트를 돌리시면 됩니다. 골드 1시간봉에서 최적화되어 있으며, 한 달 동안 데모로 직접 운용해 보며 결과를 확인해 보세요.</span></li>
+        <li><span><b>한 달간 돌려보기</b> — 받으신 파일로 MT5에서 백테스팅 및 데모 테스트를 돌리시면 됩니다. 골드 1시간봉에서 최적화되어 있으며, 한 달 동안 데모 환경에서 직접 테스트해 보며 결과를 확인해 보세요.</span></li>
       </ol>
       <div class="request-row">
         <a class="cta-btn cta-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bandonge37@gmail.com&amp;su=%5B%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD%5D%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%20%ED%8C%8C%EC%9D%BC%20%EC%9A%94%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%A0%84%EB%9E%B5%20%EB%8D%B0%EB%AA%A8%EB%A5%BC%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EB%8D%B0%EB%AA%A8%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94.%20%EC%8D%A8%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%A0%84%EB%9E%B5%EB%AA%85%EC%9D%84%20%EC%95%8C%EB%A0%A4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">
@@ -1063,7 +1106,7 @@
 
   <section class="contact" id="contact">
     <h2>연락처</h2>
-    <p>전략에 대해 궁금한 점이 있으면 메일이나 텔레그램으로 문의해 주세요.</p>
+    <p>데모 파일과 기본세팅 사용법이 궁금하면 메일이나 텔레그램으로 문의해 주세요. 개별 투자상담, 개인 맞춤 설정, 대신 운용은 하지 않습니다.</p>
     <div class="contact-rows">
       <div class="email-row">
         <a class="mail-main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bandonge37@gmail.com&amp;su=%5B%EC%A0%84%EB%9E%B5%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%98%EB%B0%98%ED%95%9C%EB%8F%99%EC%9D%B4%EC%9D%98%20%EA%B0%9C%EB%B0%9C%EC%97%B0%EA%B5%AC%EC%8B%A4&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%A0%84%EB%9E%B5%EC%97%90%20%EB%8C%80%ED%95%B4%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%EC%9D%B4%20%EC%9E%88%EC%96%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">
@@ -1079,14 +1122,14 @@
         <span class="go">텔레그램 열기 →</span>
       </a>
       <div class="row">
-        <span class="label">MQL5</span>
-        <span class="value">상품 준비 중</span>
+        <span class="label">기록</span>
+        <span class="value">개인 연구 기록 공개 중</span>
       </div>
     </div>
   </section>
 
   <footer>
-    <p class="note">이 페이지의 백테스트 수치는 과거 데이터로 실행한 시뮬레이션 결과이며 실제 수익이 아닙니다. 미래 수익을 보장하지 않으며, 실제 운용 결과는 시장 상황과 설정에 따라 달라질 수 있습니다. 전략별 인증서는 개발자 자체 검증 기록이며, 금융기관이나 공식 기관의 인증이 아닙니다.</p>
+    <p class="note"><b>금융회사가 아니며 개별 투자상담·자금운용을 하지 않습니다. 원금 손실이 발생할 수 있고 손실은 사용자에게 귀속됩니다.</b> 이 페이지의 백테스트 수치는 실제 과거 데이터로 실행한 시뮬레이션이며 실제 체결·운용실적이 아닙니다. 최적화된 설정의 과거 결과라 미래 성과와 다를 수 있고 스프레드·슬리피지·수수료·시장 환경에 따라 결과가 달라집니다. LIVE 수치는 개발자 계좌 기록이며 사용자의 수익이 아니고 변동될 수 있습니다. 미실현 손익이 포함될 수 있으며, 같은 결과가 재현된다는 뜻이 아닙니다. 전략별 인증서는 개발자 자체 검증 기록이며, 금융기관이나 공식 기관의 인증이 아닙니다. 데모 안내는 데모 테스트 전용이며 실거래 권유가 아닙니다.</p>
     <p class="fine">모두 함께 일찍 졸업합시다 · 반반한동이의 개발연구실 · 12지신 기본세팅 12개</p>
   </footer>
 
@@ -1318,7 +1361,7 @@
       });
     }
     document.querySelectorAll('[data-live-heading]').forEach(function (node) {
-      node.textContent = '실시간 퍼포먼스 — 실제 운용 결과';
+      node.textContent = '실시간 퍼포먼스 — 개발자 계좌 기록';
     });
     document.querySelectorAll('[data-live-updated]').forEach(function (node) {
       node.textContent = formatUpdatedAt(d.updated_at);
@@ -1391,7 +1434,8 @@
     var headUpdated = el('span', 'live-updated-inline', formatUpdatedAt(d.updated_at));
     headUpdated.setAttribute('data-live-updated', '');
     head.appendChild(headUpdated);
-    head.appendChild(el('span', 'live-phrase', '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
+    head.appendChild(el('span', 'live-phrase', '개발자 계좌 기록이 연동되어 표시됩니다'));
+    head.appendChild(el('span', 'live-disclaimer', '개발자 계좌 기록이며 사용자의 수익이 아니고 변동될 수 있습니다. 미실현 손익이 포함될 수 있으며, 같은 결과가 재현된다는 뜻이 아닙니다.'));
     var state = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
     state.setAttribute('data-live-state', '');
     head.appendChild(state);
@@ -1586,6 +1630,9 @@
   var lastFocus = null;
 
   function statTable(pairs) {
+    var isBacktest = pairs.some(function (p) {
+      return p[0] === '수익률' && typeof p[1] === 'string' && p[1].indexOf('%') !== -1 && !p[3];
+    });
     var dl = el('dl', 'stat-table');
     pairs.forEach(function (p) {
       var row = el('div');
@@ -1595,7 +1642,14 @@
       row.appendChild(dd);
       dl.appendChild(row);
     });
-    return dl;
+    if (!isBacktest) return dl;
+    var frag = document.createDocumentFragment();
+    var notice = el('p', 'bt-notice');
+    notice.appendChild(el('b', null, '백테스트 안내: '));
+    notice.appendChild(document.createTextNode('실제 과거 데이터로 실행한 시뮬레이션이며 실제 체결·운용실적이 아닙니다. 최적화된 설정의 과거 결과라 미래 성과와 다를 수 있고 스프레드·슬리피지·수수료·시장 환경에 따라 결과가 달라집니다.'));
+    frag.appendChild(notice);
+    frag.appendChild(dl);
+    return frag;
   }
   function condList(pairs) {
     var ul = el('ul', 'cond-list');
@@ -1620,7 +1674,7 @@
     var fig = el('figure', 'bt-fig');
     var img = el('img'); img.src = src; img.alt = alt; img.loading = 'lazy';
     fig.appendChild(img);
-    fig.appendChild(el('figcaption', null, caption));
+    fig.appendChild(el('figcaption', null, caption + ' · 과거 시뮬레이션 그래프이며 실제 체결·운용실적이 아닙니다'));
     return fig;
   }
 
@@ -1836,6 +1890,8 @@
 
     var inner = el('div', 'cert-inner');
     inner.appendChild(el('p', 'cert-eyebrow', 'KHD QUANTITATIVE SYSTEMS'));
+    var selfTest = el('p', 'cert-selftest', 'Developer Self-Test / 개발자 자체 검증 · 공식 인증 아님');
+    inner.appendChild(selfTest);
     inner.appendChild(el('p', 'cert-title', 'Strategy Validation'));
     inner.appendChild(el('p', 'cert-sub', data.sub));
 
@@ -1844,6 +1900,9 @@
     rule.appendChild(el('i', null, '◆'));
     inner.appendChild(rule);
 
+    if (s.status === 'open') {
+      inner.appendChild(el('p', 'cert-bt-note', '백테스트 안내: 실제 과거 데이터로 실행한 시뮬레이션이며 실제 체결·운용실적이 아닙니다. 최적화된 설정의 과거 결과라 미래 성과와 다를 수 있고 스프레드·슬리피지·수수료·시장 환경에 따라 결과가 달라집니다.'));
+    }
     var rows = el('dl', 'cert-rows');
     data.rows.forEach(function (r) {
       var row = el('div');
@@ -1908,7 +1967,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -1947,7 +2006,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -1992,7 +2051,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2016,7 +2075,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2055,7 +2114,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2094,7 +2153,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2118,7 +2177,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2157,7 +2216,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2196,7 +2255,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2235,7 +2294,7 @@
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-26 · 초기금 $1,000 · 히스토리 품질 100%']
       ]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트 (히스토리 품질 100%)'],
         ['기간', '2026-01-01 ~ 2026-12-26'],
@@ -2273,13 +2332,13 @@
         ['운용', 'GOLD + BTC · H1 · 가격 흐름을 6개 구역으로 나눠 돌파 방향 판단'],
         ['리스크 관리', '손절 항상 존재 · 마틴게일·그리드·물타기 없음'],
         ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-24 · 초기금 $1,000 · GOLD+BTC 합산'],
-        ['실시간 퍼포먼스', '대시보드 기준 실제 운용 결과 · 60초마다 갱신 · 추정 수치 제외']
+        ['실시간 퍼포먼스', '개발자 계좌 기록 · 60초마다 갱신 · 사용자의 수익 아님 · 변동 가능']
       ]));
 
       body.appendChild(el('h3', null, '전략 설명'));
-      body.appendChild(richP([['t','가격 흐름을 '],['b','6개 구역으로 나눠 돌파 방향을 판단'],['t','해 '],['b','GOLD와 BTC를 H1에서 함께 운용'],['t','하는 듀얼 전략입니다. '],['b','마틴게일·그리드·물타기는 사용하지 않고'],['t',', 모든 진입에는 '],['b','손절이 항상 존재'],['t','합니다. 아래 수치는 실제로 실행해서 나온 결과만 그대로 공개합니다.']]));
+      body.appendChild(richP([['t','가격 흐름을 '],['b','6개 구역으로 나눠 돌파 방향을 판단'],['t','해 '],['b','GOLD와 BTC를 H1에서 함께 운용'],['t','하는 듀얼 전략입니다. '],['b','마틴게일·그리드·물타기는 사용하지 않고'],['t',', 모든 진입에는 '],['b','손절이 항상 존재'],['t','합니다. 아래 수치는 실제 과거 데이터로 실행한 시뮬레이션 기록이며, 실제 체결·운용실적이 아닙니다.']]));
 
-      body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
+      body.appendChild(el('h3', null, '백테스트 결과 기록 — MT5 실틱 시뮬레이션'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트'],
         ['기간', '2026-01-01 ~ 2026-12-24'],
@@ -2298,7 +2357,7 @@
       ]));
 
       var liveD = liveCurrent();
-      var liveHeading = el('h3', null, '실시간 퍼포먼스 — 실제 운용 결과');
+      var liveHeading = el('h3', null, '실시간 퍼포먼스 — 개발자 계좌 기록');
       liveHeading.setAttribute('data-live-heading', '');
       body.appendChild(liveHeading);
       var liveHead = el('div', 'live-detail-head' + (liveConnected ? ' is-live' : ''));
@@ -2306,7 +2365,8 @@
       var liveUpdated = el('span', 'live-updated-inline', formatUpdatedAt(liveD.updated_at));
       liveUpdated.setAttribute('data-live-updated', '');
       liveHead.appendChild(liveUpdated);
-      liveHead.appendChild(el('span', 'live-phrase', '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
+      liveHead.appendChild(el('span', 'live-phrase', '개발자 계좌 기록이 연동되어 표시됩니다'));
+      liveHead.appendChild(el('span', 'live-disclaimer', '개발자 계좌 기록이며 사용자의 수익이 아니고 변동될 수 있습니다. 미실현 손익이 포함될 수 있으며, 같은 결과가 재현된다는 뜻이 아닙니다.'));
       var liveState = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
       liveState.setAttribute('data-live-state', '');
       liveHead.appendChild(liveState);
@@ -2315,7 +2375,7 @@
       liveAgo.setAttribute('data-live-ago', '');
       liveHead.appendChild(liveAgo);
       body.appendChild(liveHead);
-      body.appendChild(richP([['t','전략 대시보드 기준 실제 운용 퍼포먼스입니다. 수치는 '],['b','60초마다 자동으로 갱신'],['t','되며, 연결이 안 되면 마지막으로 확인된 수치를 그대로 보여줍니다.']]));
+      body.appendChild(richP([['t','전략 대시보드 기준 '],['b','개발자 계좌 기록'],['t','입니다. 개발자 계좌 기록이며 사용자의 수익이 아니고 변동될 수 있습니다. 미실현 손익이 포함될 수 있으며, 같은 결과가 재현된다는 뜻이 아닙니다. 수치는 '],['b','60초마다 자동으로 갱신'],['t','되며, 연결이 안 되면 마지막으로 확인된 수치를 그대로 보여줍니다.']]));
       body.appendChild(statTable([
         ['Return (수익률)', liveFieldText('return_pct', liveD), liveNum(liveD.return_pct) >= 0 ? 'pos' : 'neg', 'return_pct'],
         ['Equity MDD', liveFieldText('mdd_pct', liveD), null, 'mdd_pct'],
@@ -2325,7 +2385,7 @@
       ]));
 
       var bars = el('div', 'bars');
-      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L — 실제 운용 기록'));
+      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L — 개발자 계좌 기록 (사용자의 수익 아님)'));
       [['GOLD', '-$11.04', 'neg', 14.3], ['BTC', '+$77.12', 'pos', 100]].forEach(function (r) {
         var row = el('div', 'bar-row');
         row.appendChild(el('span', 'bar-name', r[0]));
@@ -2358,7 +2418,7 @@
 
     } else if (s.status === 'dev') {
       body.appendChild(el('h3', null, '전략 내용'));
-      body.appendChild(richP([['t','이 전략은 현재 '],['b','개발·개선 중'],['t','입니다. 검증이 끝나면 실제로 실행해서 나온 결과만 기간·조건과 함께 공개합니다.']]));
+      body.appendChild(richP([['t','이 전략은 현재 '],['b','개발·개선 중'],['t','입니다. 검증이 끝나면 실제 과거 데이터로 실행한 시뮬레이션 기록만 기간·조건과 함께 공개합니다.']]));
 
       body.appendChild(el('h3', null, '성과 — 준비 중'));
       body.appendChild(richP([['t','검증이 끝나지 않아 성과 수치는 아직 없습니다. 없는 수치를 만들지 않고, '],['b','준비 중'],['t','으로 그대로 둡니다.']]));
@@ -2377,7 +2437,7 @@
       ]));
     } else {
       body.appendChild(el('h3', null, '전략 내용 — 준비 중'));
-      body.appendChild(richP([['t','이 전략은 12지신 기본세팅 12개 전략 중 '],['b', s.glyph + ' ' + s.animal],['t',' 전략입니다. 아직 전략 유형과 내용이 확정되지 않아 '],['b','준비 중'],['t','으로 표시합니다. 확정되면 실제로 실행해서 나온 결과만 기간·조건과 함께 이 자리에 공개합니다.']]));
+      body.appendChild(richP([['t','이 전략은 12지신 기본세팅 12개 전략 중 '],['b', s.glyph + ' ' + s.animal],['t',' 전략입니다. 아직 전략 유형과 내용이 확정되지 않아 '],['b','준비 중'],['t','으로 표시합니다. 확정되면 실제 과거 데이터로 실행한 시뮬레이션 기록만 기간·조건과 함께 이 자리에 공개합니다.']]));
 
       body.appendChild(el('h3', null, '성과 — 준비 중'));
       body.appendChild(richP([['t','검증이 끝나지 않아 성과 수치는 아직 없습니다. 없는 수치를 만들지 않고, '],['b','준비 중'],['t','으로 그대로 둡니다.']]));
@@ -2393,7 +2453,7 @@
       body.appendChild(condList([
         ['전략 이름', s.name],
         ['운용 종목 · 시간봉', '준비 중'],
-        ['검증 방식', '준비 중 (백테스트·시뮬레이션·실제 운용을 구분해 표시합니다)'],
+        ['검증 방식', '준비 중 (백테스트 시뮬레이션과 개발자 계좌 기록을 구분해 표시합니다)'],
         ['검증 기간', '준비 중'],
         ['상태', '검증 준비 중 — 결과가 나오면 기간과 조건을 함께 공개합니다']
       ]));
@@ -2401,17 +2461,19 @@
 
     if (s.status !== 'open') {
       body.appendChild(el('h3', null, '데모 안내'));
+      var demoLegal = el('p', 'demo-legal', '데모 테스트 전용입니다. 실거래 권유가 아니며, 개인 맞춤 설정·개별 투자상담·대신 운용은 하지 않습니다.');
+      body.appendChild(demoLegal);
       if (s.status === 'dev') {
         body.appendChild(richP([['t','이 전략은 '],['b','개발·개선 중'],['t','입니다. 사용해 보시려면 아래 버튼으로 데모 안내를 확인해 주세요. '],['b','연락'],['t',' 주시면 데모 파일을 보내드리며, 1개월간 데모 테스트를 해보실 수 있습니다.']]));
       } else {
-        body.appendChild(richP([['t','이 모듈은 아직 '],['b','준비 중'],['t','이라 데모 파일도 준비되는 대로 안내드립니다. 관심 있으시면 아래 '],['b','사용해보기'],['t','에서 데모 안내를 먼저 확인하시거나, '],['b','연락하기'],['t','로 문의해 주세요. 준비되면 연락 주신 분께 먼저 알려드립니다.']]));
+        body.appendChild(richP([['t','이 모듈은 아직 '],['b','준비 중'],['t','이라 데모 파일도 준비되는 대로 안내드립니다. 관심 있으시면 아래 '],['b','데모 테스트해보기'],['t','에서 데모 안내를 먼저 확인하시거나, '],['b','연락하기'],['t','로 문의해 주세요. 준비되면 연락 주신 분께 먼저 알려드립니다.']]));
       }
     }
 
     var cta = el('div', 'detail-cta');
     var trySub = s.status === 'soon' ? '준비 중 · 관심 있으면 먼저 연락 주세요'
       : (s.status === 'dev' ? '개발·개선 중 · 연락 후 1개월 데모 테스트' : '연락 후 1개월 데모 테스트');
-    var tryBtn = ctaButton('cta-btn cta-try', '이 전략 사용해보기', trySub);
+    var tryBtn = ctaButton('cta-btn cta-try', '이 전략 데모 테스트해보기', trySub);
     tryBtn.addEventListener('click', function () { openDemo(s); });
     cta.appendChild(tryBtn);
     var contactBtn = ctaButton('cta-btn cta-contact', '연락하기', '이메일 · 텔레그램');
@@ -2491,7 +2553,7 @@
     left.appendChild(richP([
       ['t', '백테스트는 '],
       ['b', '과거 데이터로 실행한 시뮬레이션'],
-      ['t', '이라 실제 운용 환경과는 차이가 날 수 있습니다. 시세·스프레드·체결 조건에 따라 결과가 달라질 수 있어, 데모 환경에서 먼저 충분히 확인해 보시길 권합니다.']
+      ['t', '이라 실제 운용 환경과는 차이가 날 수 있습니다. 시세·스프레드·체결 조건에 따라 결과가 달라질 수 있어, 데모 환경에서만 충분히 확인해 보세요. 실거래를 권유하지 않습니다.']
     ]));
     wrap.appendChild(left);
     var right = el('div');
@@ -2504,7 +2566,7 @@
       ['t', '이며, 금융기관이나 공식 기관의 인증이 아닙니다.']
     ]));
     var note = richP([
-      ['t', '데모 테스트 결과도 실제 운용 결과를 보장하지 않습니다. '],
+      ['t', '데모 테스트 결과도 어떤 결과를 보장하지 않습니다. '],
       ['b', '충분히 확인하신 뒤 신중하게 판단해 주세요.']
     ]);
     note.className = 'demo-why-note';
@@ -2527,6 +2589,7 @@
     body.appendChild(el('p', 'sheet-sub', s.sub || '12지신 기본세팅 전략 · 전략 유형·내용·성과 준비 중'));
 
     var box = el('div', 'demo-box');
+    box.appendChild(el('p', 'demo-legal', '데모 테스트 전용입니다. 실거래 권유가 아니며, 개인 맞춤 설정·개별 투자상담·대신 운용은 하지 않습니다. 설정과 사용 여부는 사용자가 직접 판단해야 합니다.'));
     var free = el('p', 'demo-free');
     free.appendChild(document.createTextNode('연락 주시면'));
     free.appendChild(el('br'));
@@ -2579,7 +2642,7 @@
       [['b','데모 파일 전달'],['t',' — 연락 후 데모 파일과 기본세팅 사용법을 보내드립니다.']],
       [['b','MT5에 넣기'],['t',' — MT5에서 '],['b','파일 → 데이터 폴더 열기 → MQL5 → Experts'],['t',' 폴더에 데모 파일을 복사한 뒤 MT5를 다시 시작합니다.']],
       [['b','차트에 올리기'],['t',' — '],['b', s.sub ? s.sub + ' 차트' : '안내받은 종목·시간봉 차트'],['t','에 EA를 올리고, 상단의 '],['b','자동매매 버튼'],['t','을 켭니다.']],
-      [['b','한 달간 돌려보기'],['t',' — '],['b','데모 환경'],['t','으로 한 달 동안 직접 운용해 보며 결과를 확인합니다.']]
+      [['b','한 달간 돌려보기'],['t',' — '],['b','데모 환경'],['t','으로 한 달 동안 직접 테스트해 보며 결과를 확인합니다. 실거래 권유가 아닙니다.']]
     ].forEach(function (parts) {
       var li = el('li');
       var span = el('span');
@@ -2591,7 +2654,7 @@
       steps.appendChild(li);
     });
     body.appendChild(steps);
-    body.appendChild(richP([['t','설치가 막히거나 설정이 궁금하면 '],['b','이메일·텔레그램으로 편하게 물어보세요.'],['t',' 실제 운용 전에 데모로 먼저 충분히 확인해 보시길 권합니다.']]));
+    body.appendChild(richP([['t','설치가 막히거나 기본세팅 사용법이 궁금하면 '],['b','이메일·텔레그램으로 물어보세요. 개인 맞춤 설정·개별 투자상담은 하지 않습니다.'],['t',' 데모 테스트 전용이며 실거래 권유가 아닙니다.']]));
 
     var nav = el('div', 'detail-cta');
     var toDetail = ctaButton('cta-btn cta-contact', '전략 상세로 돌아가기', strategyName);
