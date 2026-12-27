@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T15:38:36+09:00",
+  "updated_at": "2026-12-27T15:43:35+09:00",
   "modules": [
     {
       "id": "tiger",
       "name": "KHD MoneyPipLine",
       "symbol": "GOLD + BTC",
-      "return_pct": 5.95,
+      "return_pct": 5.99,
       "pf": 1.40,
       "mdd_pct": 1.15,
       "win_rate": 68.84,
