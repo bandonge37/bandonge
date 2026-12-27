@@ -1784,7 +1784,7 @@
       ]));
 
       var bars = el('div', 'bars');
-      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L (42일 기준 기록)'));
+      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L — 실제 운용 42일 기준 기록 (백테스트 기간과 별개)'));
       [['GOLD', '-$11.04', 'neg', 14.3], ['BTC', '+$77.12', 'pos', 100]].forEach(function (r) {
         var row = el('div', 'bar-row');
         row.appendChild(el('span', 'bar-name', r[0]));
@@ -1818,13 +1818,13 @@
       body.appendChild(el('h3', null, '백테스트 조건'));
       body.appendChild(condList([
         ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트'],
-        ['기간', '2026-01-01 ~ 2026-12-24'],
+        ['백테스트 기간', '2026-01-01 ~ 2026-12-24 (약 1년)'],
         ['초기금', '$1,000'],
         ['운용 방식', 'GOLD와 BTC를 H1에서 함께 운용한 합산 결과'],
         ['진입 판단', '가격 흐름을 6개 구역으로 나눠 돌파 방향 판단'],
         ['리스크 관리', '손절 항상 존재 · 마틴게일·그리드·물타기 없음'],
         ['실시간 퍼포먼스', '전략 대시보드 기준 실제 운용 결과로, 60초마다 갱신됩니다 (추정 수치는 포함하지 않음)'],
-        ['종목별 기록', 'GOLD·BTC 종목별 수치는 42일 기준 기록입니다']
+        ['실제 운용 기록', 'GOLD·BTC 종목별 수치는 실제 운용 42일 기준 기록입니다 (백테스트 기간과 별개)']
       ]));
     } else if (s.status === 'dev') {
       body.appendChild(el('h3', null, '전략 내용'));
