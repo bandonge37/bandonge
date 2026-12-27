@@ -858,10 +858,11 @@
     return n;
   }
 
-  /* 호랑이(寅) 실시간 퍼포먼스 — performance.json의 khd-moneypipeline 모듈.
+  /* 호랑이(寅) 실시간 퍼포먼스 — performance/tiger.json의 khd-moneypipeline 모듈.
+     모듈별 파일을 따로 두어 컴퓨터 3대에서 각각 보내도 서로 덮어쓰지 않는다.
      불러오지 못하면 아래 기존 확인 수치(42일 운용 기록)를 그대로 보여준다.
      잔고·자산 같은 계좌 금액은 읽지도, 표시하지도 않는다. */
-  var LIVE_URL = 'https://bandonge37.github.io/bandonge/performance.json';
+  var LIVE_URL = 'https://bandonge37.github.io/bandonge/performance/tiger.json';
   var LIVE_FALLBACK = { return_pct: 6.08, pf: 1.40, mdd_pct: 1.15, win_rate: 68.84, trades: 138, days: 42, updated_at: null };
   var liveData = null;
   var liveConnected = false;
@@ -955,7 +956,7 @@
       headers: { 'Accept': 'application/json' },
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
-      if (!res.ok) throw new Error('performance.json ' + res.status);
+      if (!res.ok) throw new Error('performance/tiger.json ' + res.status);
       return res.json();
     }).then(function (json) {
       var modules = (json && Array.isArray(json.modules)) ? json.modules : [];
