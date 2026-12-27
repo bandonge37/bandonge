@@ -102,8 +102,7 @@
     box-shadow:0 0 0 1px rgba(91,184,166,.15),0 12px 30px rgba(0,0,0,.35);
   }
   .hero-live .pulse{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2.2s ease-in-out infinite}
-  .hero-live strong{font-size:17px;font-weight:800;color:#d9f2e9;letter-spacing:-.01em}
-  .hero-live .hero-live-updated{flex-basis:100%;font-family:var(--mono);font-size:12.5px;font-weight:600;color:#a9c8bf;padding-left:20px}
+  .hero-live strong{flex-basis:100%;font-size:17px;font-weight:800;color:#d9f2e9;letter-spacing:-.01em}
 
   .zodiac-ring{
     position:absolute;z-index:2;right:44px;top:38px;width:252px;height:252px;pointer-events:none;
@@ -343,7 +342,7 @@
   .live-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:800;color:#d9f2e9;line-height:1.45}
   .live-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
   .live-box.is-live .live-dot,.live-detail-head.is-live .live-dot{background:var(--green);animation:pulse 2.2s ease-in-out infinite}
-  .live-state{flex-basis:100%;padding-left:16px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted)}
+  .live-state{flex-basis:100%;padding-left:2px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted)}
   .live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-top:12px}
   .live-item{display:block;min-width:0}
   .live-item .live-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
@@ -357,7 +356,7 @@
     font-size:15px;font-weight:800;color:#bfe6da;
   }
   .live-detail-head .live-updated{flex-basis:100%;margin:0;padding:0 0 0 16px;border-top:none}
-  .live-detail-head .live-state{padding-left:16px}
+  .live-detail-head .live-state{padding-left:2px}
 
   /* ── 실시간 퍼포먼스 공통 연출: LIVE 배지·흐르는 빛·스파크라인·숫자 번쩍임 ──
      표시되는 숫자는 performance/tiger.json 실제 값만 사용하고, 움직임은 연출로만 쓴다. */
@@ -396,6 +395,21 @@
     0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,90,78,.55),0 0 10px rgba(255,90,78,.9)}
     50%{opacity:.35;box-shadow:0 0 0 6px rgba(255,90,78,0),0 0 2px rgba(255,90,78,.4)}
   }
+  /* 마지막 업데이트 날짜·시간 — LIVE 배지 바로 옆에 붙는 알약 표시 */
+  .live-updated-inline{
+    display:inline-flex;align-items:center;gap:7px;flex:none;max-width:100%;
+    font-family:var(--mono);font-size:12.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;
+    color:#ffe9b8;background:rgba(51,42,24,.72);border:1px solid rgba(211,171,94,.7);
+    border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums;
+  }
+  .live-updated-inline::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none;
+  }
+  .is-live .live-updated-inline{
+    color:#d9f2e9;background:rgba(20,82,74,.65);border-color:rgba(92,201,138,.75);
+  }
+  .is-live .live-updated-inline::before{background:var(--green);box-shadow:0 0 8px rgba(92,201,138,.9)}
+  .live-phrase{flex-basis:100%}
   .live-ago{
     display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;color:#9fd8c2;
     font-variant-numeric:tabular-nums;line-height:1.6;
@@ -447,8 +461,7 @@
   .hero-live .live-ago{flex-basis:100%;padding-left:2px}
   .live-box .spark{height:44px}
   .live-detail-head .spark-wrap{flex-basis:100%}
-  .live-detail-head .live-ago{flex-basis:100%;padding-left:16px}
-  .live-detail-head .live-badge{margin-left:auto}
+  .live-detail-head .live-ago{flex-basis:100%;padding-left:2px}
 
   .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line-dark);margin-top:56px;padding:36px 0 8px}
   .about h2{font-size:23px;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
@@ -909,6 +922,7 @@
       </div>
       <div class="hero-live">
         <span class="live-badge" data-live-badge><i aria-hidden="true"></i><span data-live-badge-text>LIVE · 연동 확인 중</span></span>
+        <span class="live-updated-inline" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</span>
         <strong>실제 퍼포먼스가 실시간으로 연동되고 있습니다</strong>
         <span class="spark-wrap" aria-hidden="true">
           <span class="spark-tag">LIVE FLOW</span>
@@ -919,7 +933,6 @@
           </svg>
         </span>
         <span class="live-ago" data-live-ago>연결 확인 중 · 기존 확인 수치 표시 중</span>
-        <span class="hero-live-updated" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</span>
       </div>
       <ul class="hero-chips">
         <li><span class="pulse"></span>AI와 함께 연구·개발 중</li>
@@ -1433,7 +1446,10 @@
     var box = el('span', 'live-box' + (liveConnected ? ' is-live' : ''));
     var head = el('span', 'live-head');
     head.appendChild(buildLiveBadge());
-    head.appendChild(el('span', null, '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
+    var headUpdated = el('span', 'live-updated-inline', formatUpdatedAt(d.updated_at));
+    headUpdated.setAttribute('data-live-updated', '');
+    head.appendChild(headUpdated);
+    head.appendChild(el('span', 'live-phrase', '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
     var state = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
     state.setAttribute('data-live-state', '');
     head.appendChild(state);
@@ -1455,9 +1471,6 @@
     ago.setAttribute('data-live-ago', '');
     ago.style.marginTop = '12px';
     box.appendChild(ago);
-    var updated = el('span', 'live-updated', formatUpdatedAt(d.updated_at));
-    updated.setAttribute('data-live-updated', '');
-    box.appendChild(updated);
     return box;
   }
   function fetchLivePerformance() {
@@ -2347,8 +2360,11 @@
       liveHeading.setAttribute('data-live-heading', '');
       body.appendChild(liveHeading);
       var liveHead = el('div', 'live-detail-head' + (liveConnected ? ' is-live' : ''));
-      liveHead.appendChild(el('span', null, '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
       liveHead.appendChild(buildLiveBadge());
+      var liveUpdated = el('span', 'live-updated-inline', formatUpdatedAt(liveD.updated_at));
+      liveUpdated.setAttribute('data-live-updated', '');
+      liveHead.appendChild(liveUpdated);
+      liveHead.appendChild(el('span', 'live-phrase', '실제 퍼포먼스가 실시간으로 연동되고 있습니다'));
       var liveState = el('span', 'live-state', liveConnected ? '실시간 연결됨 · 60초마다 자동 갱신' : '연결 확인 중 · 기존 확인 수치 표시 중');
       liveState.setAttribute('data-live-state', '');
       liveHead.appendChild(liveState);
@@ -2356,9 +2372,6 @@
       var liveAgo = el('span', 'live-ago', '연결 확인 중 · 기존 확인 수치 표시 중');
       liveAgo.setAttribute('data-live-ago', '');
       liveHead.appendChild(liveAgo);
-      var liveUpdated = el('span', 'live-updated', formatUpdatedAt(liveD.updated_at));
-      liveUpdated.setAttribute('data-live-updated', '');
-      liveHead.appendChild(liveUpdated);
       body.appendChild(liveHead);
       body.appendChild(richP([['t','전략 대시보드 기준 실제 운용 퍼포먼스입니다. 수치는 '],['b','60초마다 자동으로 갱신'],['t','되며, 연결이 안 되면 마지막으로 확인된 수치를 그대로 보여줍니다.']]));
       body.appendChild(statTable([
