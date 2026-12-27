@@ -892,69 +892,6 @@
     <li><b data-count="10" data-suffix="개">10개</b><span>검증 준비 중</span></li>
   </ul>
 
-  <section class="tiger-record" aria-label="寅 호랑이 실제 기록">
-    <div class="tiger-record-head">
-      <h2>寅 호랑이 <em>실제 기록</em></h2>
-      <p>전략 설명 · MT5 실틱 백테스트 · 실시간 퍼포먼스를 한 화면에 모았습니다</p>
-    </div>
-    <div class="tiger-record-grid">
-      <div class="record-col">
-        <p class="record-label">01 · 전략 설명</p>
-        <h3>KHD MoneyPipLine SwingBreakout</h3>
-        <p class="record-desc"><b>GOLD + BTC</b>를 <b>H1</b>에서 함께 운용하는 스윙 돌파 전략입니다. 가격 흐름을 <b>6개 구역</b>으로 나눠 돌파 방향을 판단해 진입하고, <b>마틴게일·그리드·물타기는 사용하지 않으며</b>, 모든 진입에는 <b>손절이 항상 존재</b>합니다.</p>
-        <ul class="record-tags">
-          <li>GOLD + BTC</li>
-          <li>H1</li>
-          <li>가격 흐름 6개 구역 분석</li>
-          <li>손절 항상 존재</li>
-          <li>마틴게일·그리드·물타기 없음</li>
-        </ul>
-      </div>
-      <div class="record-col">
-        <p class="record-label">02 · 실제 백테스팅 값</p>
-        <p class="record-big">+375.8%<small>MT5 실틱 백테스트 수익률 · 초기금 $1,000</small></p>
-        <dl class="record-rows">
-          <div><dt>백테스트 기간</dt><dd>2026-01-01 ~ 2026-12-24</dd></div>
-          <div><dt>PF (손익비)</dt><dd>1.49</dd></div>
-          <div><dt>Equity MDD</dt><dd>7.63%</dd></div>
-          <div><dt>승률</dt><dd>61.24%</dd></div>
-          <div><dt>거래 횟수</dt><dd>3,444회</dd></div>
-        </dl>
-      </div>
-      <div class="record-col">
-        <div class="live-panel">
-          <div class="live-panel-head">
-            <p class="record-label">03 · 실시간 퍼포먼스</p>
-            <span class="live-badge" data-live-badge><i aria-hidden="true"></i><span data-live-badge-text>LIVE · 연동 확인 중</span></span>
-          </div>
-          <p class="record-live-phrase" style="margin-top:12px">실제 퍼포먼스가 실시간으로 연동되고 있습니다</p>
-          <p class="record-live-state" data-live-state>연결 확인 중 · 기존 확인 수치 표시 중</p>
-          <div class="live-return-row">
-            <span class="live-return-big pos" data-live-field="return_pct">+6.08%</span>
-            <span class="live-return-caption"><b>실시간 수익률</b><span data-live-field="days">42일</span> 운용 결과</span>
-          </div>
-          <div class="spark-wrap" aria-hidden="true">
-            <span class="spark-tag">LIVE FLOW</span>
-            <svg class="spark" data-spark viewBox="0 0 300 64" preserveAspectRatio="none">
-              <path class="spark-area" data-spark-area d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8 L300,64 L0,64 Z" />
-              <path class="spark-line" data-spark-line d="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" />
-              <circle class="spark-dot" r="4.5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M0,52 C40,50 60,42 95,44 C130,46 150,34 185,32 C220,30 245,18 300,8" /></circle>
-            </svg>
-          </div>
-          <div class="record-live-grid">
-            <span class="live-item"><span class="live-label">PF (손익비)</span><b data-live-field="pf">1.40</b></span>
-            <span class="live-item"><span class="live-label">MDD</span><b data-live-field="mdd_pct">1.15%</b></span>
-            <span class="live-item"><span class="live-label">승률</span><b data-live-field="win_rate">68.84%</b></span>
-            <span class="live-item"><span class="live-label">거래 횟수</span><b data-live-field="trades">138회</b></span>
-            <span class="live-item"><span class="live-label">운용 기간</span><b data-live-field="days">42일</b></span>
-          </div>
-          <p class="live-ago" data-live-ago style="margin-top:16px">연결 확인 중 · 기존 확인 수치 표시 중</p>
-          <p class="record-updated" data-live-updated>마지막 업데이트: 기존 확인 수치 표시 중</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="story" aria-label="이 전략들을 만드는 이유">
     <div class="story-head">
       <h2>졸업을 위해, <em>오늘도 만들고 있습니다</em></h2>
@@ -1164,10 +1101,10 @@
 
   /* 호랑이(寅) 실시간 퍼포먼스 — performance/tiger.json의 khd-moneypipeline 모듈.
      모듈별 파일을 따로 두어 컴퓨터 3대에서 각각 보내도 서로 덮어쓰지 않는다.
-     불러오지 못하면 아래 기존 확인 수치(42일 운용 기록)를 그대로 보여준다.
+     불러오지 못하면 아래 기존 확인 수치를 그대로 보여준다.
      잔고·자산 같은 계좌 금액은 읽지도, 표시하지도 않는다. */
   var LIVE_URL = 'https://bandonge37.github.io/bandonge/performance/tiger.json';
-  var LIVE_FALLBACK = { return_pct: 6.08, pf: 1.40, mdd_pct: 1.15, win_rate: 68.84, trades: 138, days: 42, updated_at: null };
+  var LIVE_FALLBACK = { return_pct: 6.08, pf: 1.40, mdd_pct: 1.15, win_rate: 68.84, trades: 138, updated_at: null };
   var liveData = null;
   var liveConnected = false;
   var liveLastSyncAt = null;   /* 마지막으로 tiger.json을 성공적으로 받아온 시각 (브라우저 기준) */
@@ -1186,7 +1123,6 @@
     if (field === 'mdd_pct' || field === 'win_rate') return v.toFixed(2) + '%';
     if (field === 'pf') return v.toFixed(2);
     if (field === 'trades') return Math.round(v).toLocaleString('ko-KR') + '회';
-    if (field === 'days') return Math.round(v).toLocaleString('ko-KR') + '일';
     return String(v);
   }
   function liveCurrent() { return liveData || LIVE_FALLBACK; }
@@ -1301,7 +1237,7 @@
       });
     }
     document.querySelectorAll('[data-live-heading]').forEach(function (node) {
-      node.textContent = '실시간 퍼포먼스 — ' + liveFieldText('days', d) + ' 운용 결과';
+      node.textContent = '실시간 퍼포먼스 — 실제 운용 결과';
     });
     document.querySelectorAll('[data-live-updated]').forEach(function (node) {
       node.textContent = formatUpdatedAt(d.updated_at);
@@ -1379,7 +1315,7 @@
     box.appendChild(buildSpark());
     var grid = el('span', 'live-grid');
     [['return_pct', '수익률'], ['pf', 'PF (손익비)'], ['mdd_pct', 'MDD'],
-     ['win_rate', '승률'], ['trades', '거래 횟수'], ['days', '운용 기간']].forEach(function (f) {
+     ['win_rate', '승률'], ['trades', '거래 횟수']].forEach(function (f) {
       var item = el('span', 'live-item');
       item.appendChild(el('span', 'live-label', f[1]));
       var val = el('b', f[0] === 'return_pct' ? (liveNum(d.return_pct) >= 0 ? 'pos' : 'neg') : null,
@@ -1425,11 +1361,10 @@
         mdd_pct: liveNum(mod.mdd_pct),
         win_rate: liveNum(mod.win_rate),
         trades: liveNum(mod.trades),
-        days: liveNum(mod.days) != null ? liveNum(mod.days) : LIVE_FALLBACK.days,
         updated_at: mod.updated_at || json.updated_at || null
       };
       /* 실제로 바뀐 숫자만 번쩍인다 */
-      var changed = ['return_pct', 'pf', 'mdd_pct', 'win_rate', 'trades', 'days'].filter(function (f) {
+      var changed = ['return_pct', 'pf', 'mdd_pct', 'win_rate', 'trades'].filter(function (f) {
         return liveNum(prev[f]) !== liveNum(next[f]);
       });
       liveData = next;
@@ -1734,15 +1669,16 @@
     body.appendChild(buildCert(s));
 
     if (s.status === 'open') {
-      body.appendChild(el('h3', null, '전략 설명'));
-      body.appendChild(richP([['t','가격 흐름을 '],['b','6개 구역으로 나눠 돌파 방향을 판단'],['t','해 '],['b','GOLD와 BTC를 H1에서 함께 운용'],['t','하는 듀얼 전략입니다. '],['b','마틴게일·그리드·물타기는 사용하지 않고'],['t',', 모든 진입에는 '],['b','손절이 항상 존재'],['t','합니다. 아래 수치는 실제로 실행해서 나온 결과만 기간·조건과 함께 그대로 공개합니다.']]));
+      body.appendChild(el('h3', null, '핵심 조건'));
       body.appendChild(condList([
-        ['전략명', 'KHD MoneyPipLine SwingBreakout (V3.09)'],
-        ['운용 종목 · 주기', 'GOLD + BTC · H1'],
-        ['진입 판단', '가격 흐름을 6개 구역으로 나눠 돌파 방향 판단'],
-        ['손절', '모든 진입에 손절 항상 존재'],
-        ['사용 안 함', '마틴게일 · 그리드 · 물타기 없음']
+        ['운용', 'GOLD + BTC · H1 · 가격 흐름을 6개 구역으로 나눠 돌파 방향 판단'],
+        ['리스크 관리', '손절 항상 존재 · 마틴게일·그리드·물타기 없음'],
+        ['백테스트', 'MT5 실틱 · 2026-01-01 ~ 2026-12-24 · 초기금 $1,000 · GOLD+BTC 합산'],
+        ['실시간 퍼포먼스', '대시보드 기준 실제 운용 결과 · 60초마다 갱신 · 추정 수치 제외']
       ]));
+
+      body.appendChild(el('h3', null, '전략 설명'));
+      body.appendChild(richP([['t','가격 흐름을 '],['b','6개 구역으로 나눠 돌파 방향을 판단'],['t','해 '],['b','GOLD와 BTC를 H1에서 함께 운용'],['t','하는 듀얼 전략입니다. '],['b','마틴게일·그리드·물타기는 사용하지 않고'],['t',', 모든 진입에는 '],['b','손절이 항상 존재'],['t','합니다. 아래 수치는 실제로 실행해서 나온 결과만 그대로 공개합니다.']]));
 
       body.appendChild(el('h3', null, '성과 — MT5 실틱 백테스트'));
       body.appendChild(richP([['t','개발자 본인이 실행한 MT5 실틱 백테스트 결과입니다. 기간 '],['b','2026-01-01 ~ 2026-12-24'],['t',', 초기금 '],['b','$1,000'],['t',', Gold와 BTC를 함께 운용한 합산 결과입니다.']]));
@@ -1756,7 +1692,7 @@
       ]));
 
       var liveD = liveCurrent();
-      var liveHeading = el('h3', null, '실시간 퍼포먼스 — ' + liveFieldText('days', liveD) + ' 운용 결과');
+      var liveHeading = el('h3', null, '실시간 퍼포먼스 — 실제 운용 결과');
       liveHeading.setAttribute('data-live-heading', '');
       body.appendChild(liveHeading);
       var liveHead = el('div', 'live-detail-head' + (liveConnected ? ' is-live' : ''));
@@ -1779,12 +1715,11 @@
         ['Equity MDD', liveFieldText('mdd_pct', liveD), null, 'mdd_pct'],
         ['Win (승률)', liveFieldText('win_rate', liveD), null, 'win_rate'],
         ['PF (손익비)', liveFieldText('pf', liveD), null, 'pf'],
-        ['Trades (거래)', liveFieldText('trades', liveD), null, 'trades'],
-        ['운용 기간', liveFieldText('days', liveD), null, 'days']
+        ['Trades (거래)', liveFieldText('trades', liveD), null, 'trades']
       ]));
 
       var bars = el('div', 'bars');
-      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L — 실제 운용 42일 기준 기록 (백테스트 기간과 별개)'));
+      bars.appendChild(el('p', 'bar-note', '종목별 Net P/L — 실제 운용 기록'));
       [['GOLD', '-$11.04', 'neg', 14.3], ['BTC', '+$77.12', 'pos', 100]].forEach(function (r) {
         var row = el('div', 'bar-row');
         row.appendChild(el('span', 'bar-name', r[0]));
@@ -1815,17 +1750,6 @@
       });
       body.appendChild(split);
 
-      body.appendChild(el('h3', null, '백테스트 조건'));
-      body.appendChild(condList([
-        ['검증 방식', '개발자 본인이 실행한 MT5 실틱 백테스트'],
-        ['백테스트 기간', '2026-01-01 ~ 2026-12-24 (약 1년)'],
-        ['초기금', '$1,000'],
-        ['운용 방식', 'GOLD와 BTC를 H1에서 함께 운용한 합산 결과'],
-        ['진입 판단', '가격 흐름을 6개 구역으로 나눠 돌파 방향 판단'],
-        ['리스크 관리', '손절 항상 존재 · 마틴게일·그리드·물타기 없음'],
-        ['실시간 퍼포먼스', '전략 대시보드 기준 실제 운용 결과로, 60초마다 갱신됩니다 (추정 수치는 포함하지 않음)'],
-        ['실제 운용 기록', 'GOLD·BTC 종목별 수치는 실제 운용 42일 기준 기록입니다 (백테스트 기간과 별개)']
-      ]));
     } else if (s.status === 'dev') {
       body.appendChild(el('h3', null, '전략 내용'));
       body.appendChild(richP([['t','EMA 교차 기반 전략으로, 현재 '],['b','개발·개선 중'],['t','입니다. 아래 수치는 '],['b','Muse 시뮬레이션 결과'],['t','이며, MT5 실틱 백테스트 결과가 아닙니다.']]));
