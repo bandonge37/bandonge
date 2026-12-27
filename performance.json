@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-27T15:10:54+09:00",
+  "modules": [
+    {
+      "id": "khd-moneypipeline",
+      "name": "KHD MoneyPipLine",
+      "symbol": "GOLD + BTC",
+      "return_pct": 6.08,
+      "pf": 1.40,
+      "mdd_pct": 1.15,
+      "win_rate": 68.84,
+      "trades": 138,
+      "days": 42
+    }
+  ]
+}
