@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:28:35+09:00",
+  "updated_at": "2026-12-29T06:33:35+09:00",
   "modules": [
     {
       "id": "tiger",
@@ -7,7 +7,7 @@
       "symbol": "GOLD + BTC",
       "return_pct": 5.31,
       "pf": 1.32,
-      "mdd_pct": 1.74,
+      "mdd_pct": 1.97,
       "win_rate": 69.59,
       "trades": 148,
       "days": 3
