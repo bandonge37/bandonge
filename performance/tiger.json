@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T08:58:35+09:00",
+  "updated_at": "2026-12-28T09:03:35+09:00",
   "modules": [
     {
       "id": "tiger",
@@ -10,7 +10,7 @@
       "mdd_pct": 1.69,
       "win_rate": 69.59,
       "trades": 148,
-      "days": 2
+      "days": 3
     }
   ]
 }
